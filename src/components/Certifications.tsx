@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import LayoutWrapper from "../Layout/LayoutWrapper";
@@ -159,6 +160,17 @@ const CredentialRow = ({
 				onClick={() => {
 					if (expandable) setExpanded((prevState) => !prevState);
 				}}
+				{...(expandable && {
+					role: "button",
+					tabIndex: 0,
+					"aria-expanded": expanded,
+					onKeyDown: (event: ReactKeyboardEvent<HTMLDivElement>) => {
+						if (event.key === "Enter" || event.key === " ") {
+							event.preventDefault();
+							setExpanded((prevState) => !prevState);
+						}
+					},
+				})}
 			>
 				<div className="w-12 h-12 shrink-0 rounded-md bg-tertiary flex justify-center items-center">
 					<PiCertificateLight size={26} className="text-secondary" />
