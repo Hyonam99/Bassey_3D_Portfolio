@@ -48,9 +48,11 @@ const ProjectCard = ({
 										href={source_code_link}
 										target="_blank"
 										rel="noopener noreferrer"
+										aria-label={`${name} source code on GitHub`}
+										title={`${name} source code on GitHub`}
 										className="black-gradient w-9 h-9 rounded-full flex justify-center items-center cursor-pointer"
 									>
-										<AiOutlineGithub size={24} />
+										<AiOutlineGithub size={24} aria-hidden="true" />
 									</a>
 								)}
 								{live_link && (
@@ -58,9 +60,11 @@ const ProjectCard = ({
 										href={live_link}
 										target="_blank"
 										rel="noopener noreferrer"
+										aria-label={`Open ${name} live site`}
+										title={`Open ${name} live site`}
 										className="black-gradient w-9 h-9 rounded-full flex justify-center items-center cursor-pointer"
 									>
-										<AiOutlineLink size={24} />
+										<AiOutlineLink size={24} aria-hidden="true" />
 									</a>
 								)}
 							</>

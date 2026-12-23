@@ -6,7 +6,6 @@ import { motion } from "framer-motion";
 import { MdMailOutline } from "react-icons/md";
 import { FaGithub } from "react-icons/fa";
 import { BiLogoLinkedinSquare } from "react-icons/bi";
-import { Link } from "react-router-dom";
 
 const Contact = () => {
 
@@ -23,27 +22,34 @@ const Contact = () => {
 					teams, or on-site and hybrid in Lagos, Nigeria.
 				</p>
 				<div className="flex flex-row flex-wrap justify-start gap-6 my-3">
-					<Link
-						to="mailto:victorbassey767@gmail.com"
-						target="_blank"
+					<a
+						href="mailto:victorbassey767@gmail.com"
+						aria-label="Email Bassey Hyonam Victor"
+						title="Email"
 						className="rounded-full bg-tertiary w-14 h-14 flex justify-center items-center shadow-sm shadow-secondary"
 					>
-						<MdMailOutline className="w-[80%] h-[80%] rounded-full text-secondary" />
-					</Link>
-					<Link
-						to="https://www.linkedin.com/in/hyonam-bassey-482191207"
+						<MdMailOutline aria-hidden="true" className="w-[80%] h-[80%] rounded-full text-secondary" />
+					</a>
+					<a
+						href="https://www.linkedin.com/in/hyonam-bassey-482191207"
 						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="LinkedIn profile"
+						title="LinkedIn"
 						className="rounded-full bg-tertiary w-14 h-14 flex justify-center items-center shadow-sm shadow-secondary"
 					>
-						<BiLogoLinkedinSquare className="w-[80%] h-[80%] rounded-full text-secondary" />
-					</Link>
-					<Link
-						to="https://github.com/Hyonam99"
+						<BiLogoLinkedinSquare aria-hidden="true" className="w-[80%] h-[80%] rounded-full text-secondary" />
+					</a>
+					<a
+						href="https://github.com/Hyonam99"
 						target="_blank"
+						rel="noopener noreferrer"
+						aria-label="GitHub profile"
+						title="GitHub"
 						className="rounded-full bg-tertiary w-14 h-14 flex justify-center items-center shadow-sm shadow-secondary"
 					>
-						<FaGithub className="w-[80%] h-[80%] rounded-full text-secondary" />
-					</Link>
+						<FaGithub aria-hidden="true" className="w-[80%] h-[80%] rounded-full text-secondary" />
+					</a>
 				</div>
 
 				<div className="text-secondary mt-4">

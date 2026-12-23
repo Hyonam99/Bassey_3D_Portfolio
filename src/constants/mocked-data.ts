@@ -21,7 +21,7 @@ import {
 	visionwell,
 	// revamp,
 	aisha,
-	malariadata,
+	// malariadata,
 } from "../assets";
 import aiCareerEssentialsCert from "../assets/certificates/ai-career-essentials-certificate.png";
 import reactNativeCert from "../assets/certificates/react-native-certificate-udemy.jpg";
@@ -153,11 +153,11 @@ const experiences: ExperienceItem[] = [
 		date: "Jan 2025 - Present | Lagos, Nigeria (Hybrid)",
 		points: [
 			"Leading frontend development of the Sproxil Track & Trace platform — a PWA and web solution with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
-			"Migrated legacy codebases into maintainable, typed architectures with TypeScript and Redux, reducing production bugs by 45%",
+			"Migrated legacy codebases into maintainable, typed architectures with TypeScript and Redux",
 			"Built the first version of an enterprise survey platform with advanced conditional logic, dynamic question flows, validations and branching rules",
 			"Built a call-center portal with integrated third-party calling and custom contact management, powered by survey-generated respondent data",
 			"Manage frontend repositories, deployment pipelines and code reviews while mentoring developers on the team",
-			"Collaborated with QA engineers on rigorous edge-case testing, achieving 98.9% stability across critical user journeys",
+			"Worked with QA engineers on edge-case testing of critical user journeys",
 		],
 	},
 	{
@@ -167,8 +167,8 @@ const experiences: ExperienceItem[] = [
 		iconBg: "#E6DEDD",
 		date: "Apr 2023 - Dec 2024 | Germany (Remote)",
 		points: [
-			"Engineered Carmpus (carmpus.io), a performant, SEO-optimized learning management system, from the ground up with Next.js server-side rendering for thousands of concurrent students",
-			"Established a culture of testing with Jest and React Testing Library — every unit maintained at least 75% coverage, significantly reducing post-release hotfixes",
+			"Engineered Carmpus (carmpus.io), a performant, SEO-optimized learning management system, from the ground up with Next.js server-side rendering",
+			"Introduced unit testing with Jest and React Testing Library",
 			"Designed complex Redux state management patterns synchronizing user dashboards, course progress trackers and real-time notifications",
 			"Integrated third-party APIs (Stripe, Paystack, Twilio) with backend developers for secure fintech and e-commerce data handling",
 		],
@@ -181,7 +181,7 @@ const experiences: ExperienceItem[] = [
 		date: "Apr 2022 - Dec 2022 | Lagos, Nigeria (Hybrid)",
 		points: [
 			"Designed and developed a crowdfunding platform in an intensive Agile environment, building intuitive donation flows and transparent campaign tracking with React.js",
-			"Ensured 100% responsiveness across mobile, tablet and desktop, adhering to WCAG standards for color contrast and screen-reader compatibility",
+			"Built responsive layouts for mobile, tablet and desktop, with attention to colour contrast and screen-reader support",
 			"Engaged in data-driven user research and sprint planning, contributing to user personas that shaped core product features",
 		],
 	},
@@ -211,13 +211,12 @@ const projects: Project[] = [
 			},
 		],
 		image: aisha,
-		source_code_link: "https://github.com/Hyonam99",
 		live_link: "https://aisha.ng/",
 	},
 	{
 		name: "Sproxil Track & Trace",
 		description:
-			"Anti-counterfeit track & trace platform (PWA + web) with GS1 and NAFDAC integrations for end-to-end supply-chain traceability. Led the frontend; migrating to a typed architecture cut production bugs by 45%",
+			"Anti-counterfeit track & trace platform (PWA + web) with GS1 and NAFDAC integrations for end-to-end supply-chain traceability. Led the frontend and its migration to a typed TypeScript architecture",
 		tags: [
 			{
 				name: "React.js",
@@ -242,7 +241,7 @@ const projects: Project[] = [
 	{
 		name: "Carmpus",
 		description:
-			"SEO-optimized learning hub engineered from the ground up with Next.js SSR, combining Computer Based Testing (CBT) and LMS features for thousands of concurrent students",
+			"SEO-optimized learning hub engineered from the ground up with Next.js SSR, combining Computer Based Testing (CBT) and LMS features",
 		tags: [
 			{
 				name: "Next.js",
@@ -262,7 +261,6 @@ const projects: Project[] = [
 			},
 		],
 		image: carmpus,
-		source_code_link: "https://github.com/Hyonam99",
 		live_link: "https://carmpus.io/",
 	},
 	{
@@ -289,7 +287,7 @@ const projects: Project[] = [
 	{
 		name: "Visionwell",
 		description:
-			"E-commerce storefront for contact lenses with real-time inventory and secure payments — a streamlined one-go purchase journey that boosted business conversion rates by 20%",
+			"E-commerce storefront for contact lenses with real-time inventory and secure payments — with a streamlined one-step purchase journey",
 		tags: [
 			{
 				name: "NextJs",
@@ -309,7 +307,7 @@ const projects: Project[] = [
 			},
 		],
 		image: visionwell,
-		source_code_link: "https://github.com/Hyonam99",
+		source_code_link: "https://github.com/Hyonam99/oscwell-commerce",
 		live_link: "https://oscwell-commerce.vercel.app/",
 	},
 	{
@@ -360,36 +358,36 @@ const projects: Project[] = [
 	// 	source_code_link: "https://github.com/Hyonam99",
 	// 	live_link: "http://revamp.cv/",
 	// },
-	{
-		name: "Malaria Data",
-		description:
-			"Online malaria data platform enabling health workers and researchers to collect, analyze and visualize malaria data — supporting data-driven public health decisions",
-		tags: [
-			{
-				name: "Next.js",
-				color: "blue-text-gradient",
-			},
-			{
-				name: "React Query",
-				color: "orange-text-gradient",
-			},
-			{
-				name: "Typescript",
-				color: "green-text-gradient",
-			},
-			{
-				name: "Tailwind",
-				color: "pink-text-gradient",
-			},
-		],
-		image: malariadata,
-		source_code_link: "https://github.com/Hyonam99",
-		live_link: "https://www.malariadata.net/",
-	},
+	// Hidden until Sproxil confirms it can be shown (malariadata.net is Sproxil-branded).
+	// {
+	// 	name: "Malaria Data",
+	// 	description:
+	// 		"Landing site for a malaria data programme, linking to public Power BI dashboards. TODO(owner): describe your role",
+	// 	tags: [
+	// 		{
+	// 			name: "Next.js",
+	// 			color: "blue-text-gradient",
+	// 		},
+	// 		{
+	// 			name: "React Query",
+	// 			color: "orange-text-gradient",
+	// 		},
+	// 		{
+	// 			name: "Typescript",
+	// 			color: "green-text-gradient",
+	// 		},
+	// 		{
+	// 			name: "Tailwind",
+	// 			color: "pink-text-gradient",
+	// 		},
+	// 	],
+	// 	image: malariadata,
+	// 	live_link: "https://www.malariadata.net/",
+	// },
 	{
 		name: "Fx-Factor",
 		description:
-			"Forex community platform with TradingView live chart integrations and secure course enrollment — zero-latency market data serving 1,000+ active traders",
+			"Forex community platform with TradingView chart integration and course enrollment",
 		tags: [
 			{
 				name: "React",
@@ -409,8 +407,7 @@ const projects: Project[] = [
 			},
 		],
 		image: fxfactor,
-		source_code_link: "https://github.com/Hyonam99",
-		live_link: "https://www.thefxfactor.com/",
+		source_code_link: "https://github.com/Hyonam99/fx-factor",
 	},
 ];
 
