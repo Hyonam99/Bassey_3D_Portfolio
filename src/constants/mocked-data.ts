@@ -19,17 +19,17 @@ import {
 	aisha,
 	// malariadata,
 } from "../assets";
-import aiCareerEssentialsCert from "../assets/certificates/ai-career-essentials-certificate.png";
-import reactNativeCert from "../assets/certificates/react-native-certificate-udemy.jpg";
-import softSkillsCert from "../assets/certificates/hyonam_bassey_softskill_certificate.png";
-import hiitWebDesignCert from "../assets/certificates/HIIT-web-design-certificate.jpeg";
-import wtmGdgCoachCert from "../assets/certificates/WTM-GDG-coach-certificate-Hyonam-Bassey.jpg";
-import wtmGdgMenteeFeedbackCert from "../assets/certificates/WTM-GDG-mentee-feedback-certificate.jpg";
-import tiidelabCoachCert from "../assets/certificates/tiidelab-coach-certificate.jpeg";
-import tiidelabFrontendCert from "../assets/certificates/tiidelab-frontend-developer-certificate.png";
-import tiidelabVolunteerCert from "../assets/certificates/tiidelab-volunteer-certificate.png";
-import sproxilHackathonCert from "../assets/certificates/sproxil-hackathon-certificate.png";
-import stuternHackathonCert from "../assets/certificates/stutern-hackathon-certificate-Bassey-Hyonam-VictoR.png";
+import aiCareerEssentialsCert from "../assets/certificates/ai-career-essentials-certificate.webp";
+import reactNativeCert from "../assets/certificates/react-native-certificate-udemy.webp";
+import softSkillsCert from "../assets/certificates/hyonam_bassey_softskill_certificate.webp";
+import hiitWebDesignCert from "../assets/certificates/HIIT-web-design-certificate.webp";
+import wtmGdgCoachCert from "../assets/certificates/WTM-GDG-coach-certificate-Hyonam-Bassey.webp";
+import wtmGdgMenteeFeedbackCert from "../assets/certificates/WTM-GDG-mentee-feedback-certificate.webp";
+import tiidelabCoachCert from "../assets/certificates/tiidelab-coach-certificate.webp";
+import tiidelabFrontendCert from "../assets/certificates/tiidelab-frontend-developer-certificate.webp";
+import tiidelabVolunteerCert from "../assets/certificates/tiidelab-volunteer-certificate.webp";
+import sproxilHackathonCert from "../assets/certificates/sproxil-hackathon-certificate.webp";
+import stuternHackathonCert from "../assets/certificates/stutern-hackathon-certificate-Bassey-Hyonam-VictoR.webp";
 import type {
 	NavLink,
 	Technology,

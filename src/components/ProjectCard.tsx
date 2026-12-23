@@ -25,7 +25,11 @@ const ProjectCard = ({
 					{image ? (
 						<img
 							src={image}
-							alt={name}
+							alt={`${name} screenshot`}
+							width={346}
+							height={240}
+							loading="lazy"
+							decoding="async"
 							className="w-full h-full object-cover rounded-2xl object-center"
 						/>
 					) : (

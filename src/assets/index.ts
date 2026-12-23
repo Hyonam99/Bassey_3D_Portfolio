@@ -17,11 +17,11 @@ import jest from './tech/jest.svg'
 import chakra from './tech/chakra-ui.webp'
 import expo from './tech/expo.svg'
 
-import fxfactor from "./fx-factor-snippet.png";
-import visionwell from "./visionwell-snippet.png";
-import carmpus from "./carmpus-snippet.png";
-import aisha from "./aisha-snippet.png";
-import malariadata from "./malariadata-snippet.png";
+import fxfactor from "./fx-factor-snippet.webp";
+import visionwell from "./visionwell-snippet.webp";
+import carmpus from "./carmpus-snippet.webp";
+import aisha from "./aisha-snippet.webp";
+import malariadata from "./malariadata-snippet.webp";
 
 export {
 	logo,
