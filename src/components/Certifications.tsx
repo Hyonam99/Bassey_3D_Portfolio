@@ -148,7 +148,7 @@ const CredentialRow = ({
 
 	return (
 		<motion.div
-			variants={fadeIn("up", "spring", 0.2 * index, 0.75)}
+			variants={fadeIn("up", "spring", Math.min(index, 3) * 0.1, 0.6)}
 			className={`w-full rounded-lg border border-[#2a2550] bg-black-100 border-l-4 ${
 				expanded ? "border-l-[#915eff]" : "border-l-[#2a2550]"
 			} hover:border-l-[#915eff] transition-colors`}

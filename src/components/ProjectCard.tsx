@@ -16,7 +16,7 @@ const ProjectCard = ({
 	company,
 }: ProjectCardProps) => {
 	return (
-		<motion.div variants={fadeIn("up", "spring", 0.5 * index, 0.75)}>
+		<motion.div variants={fadeIn("up", "spring", Math.min(index, 3) * 0.15, 0.6)}>
 			<section
 				className="bg-tertiary p-5 rounded-2xl sm:w-full md:w-[346px] min-h-[482px]"
 				// options={{ max: 45, scale: 1, speed: 450 }}
