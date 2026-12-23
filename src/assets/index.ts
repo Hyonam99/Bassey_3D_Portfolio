@@ -1,7 +1,4 @@
 import logo from "./logo.svg";
-import creator from "./creator.png";
-import mobile from "./mobile.png";
-import web from "./web.png";
 import menu from "./menu.svg";
 import close from "./close.svg";
 
@@ -20,22 +17,14 @@ import jest from './tech/jest.svg'
 import chakra from './tech/chakra-ui.webp'
 import expo from './tech/expo.svg'
 
-import maesan from './maesan-snippet.png';
-import cryptoApp from "./crypto-snippet.png";
-import bankApp from "./bank-snippet.png";
-import altruFunds from "./altru-funds-snippet.png";
 import fxfactor from "./fx-factor-snippet.png";
 import visionwell from "./visionwell-snippet.png";
 import carmpus from "./carmpus-snippet.png";
-import revamp from "./revamp-snippet.png";
 import aisha from "./aisha-snippet.png";
 import malariadata from "./malariadata-snippet.png";
 
 export {
 	logo,
-	creator,
-	mobile,
-	web,
 	menu,
 	close,
 	css,
@@ -47,19 +36,14 @@ export {
 	redux,
 	tailwind,
 	typescript,
-	maesan,
-	cryptoApp,
-	bankApp,
 	nextjs,
 	evergreen,
 	jest,
 	chakra,
 	expo,
-	altruFunds,
 	fxfactor,
 	visionwell,
 	carmpus,
-	revamp,
     aisha,
     malariadata
 };

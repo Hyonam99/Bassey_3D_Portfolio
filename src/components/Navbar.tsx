@@ -73,7 +73,7 @@ const Navbar = () => {
                   key={link.id}
                   className={`${
                     active === link.title ? "text-white" : "text-secondary"
-                  } text-[16px] cursor-pointer font-medium font-poppins`}
+                  } text-[16px] cursor-pointer font-medium`}
                   onClick={() => {
                     setactive(link.title);
                     setToggle((prev) => !prev);

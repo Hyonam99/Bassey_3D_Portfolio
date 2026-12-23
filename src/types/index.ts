@@ -5,11 +5,6 @@ export interface NavLink {
 	title: string;
 }
 
-export interface Service {
-	title: string;
-	icon: string;
-}
-
 export interface Technology {
 	name: string;
 	icon: string;
@@ -41,10 +36,6 @@ export interface Project {
 }
 
 export interface ProjectCardProps extends Project {
-	index: number;
-}
-
-export interface ServiceCardProps extends Service {
 	index: number;
 }
 

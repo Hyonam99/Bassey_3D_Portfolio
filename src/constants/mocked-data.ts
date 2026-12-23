@@ -1,7 +1,4 @@
 import {
-	mobile,
-	creator,
-	web,
 	javascript,
 	typescript,
 	docker,
@@ -19,7 +16,6 @@ import {
 	fxfactor,
 	carmpus,
 	visionwell,
-	// revamp,
 	aisha,
 	// malariadata,
 } from "../assets";
@@ -36,7 +32,6 @@ import sproxilHackathonCert from "../assets/certificates/sproxil-hackathon-certi
 import stuternHackathonCert from "../assets/certificates/stutern-hackathon-certificate-Bassey-Hyonam-VictoR.png";
 import type {
 	NavLink,
-	Service,
 	Technology,
 	ExperienceItem,
 	Project,
@@ -63,21 +58,6 @@ export const navLinks: NavLink[] = [
 	{
 		id: "contact",
 		title: "Contact",
-	},
-];
-
-const services: Service[] = [
-	{
-		title: "Web App Developer",
-		icon: web,
-	},
-	{
-		title: "Web Site Developer",
-		icon: mobile,
-	},
-	{
-		title: "Software developer",
-		icon: creator,
 	},
 ];
 
@@ -454,4 +434,4 @@ const certifications: Certification[] = [
 	},
 ];
 
-export { services, technologies, experiences, projects, certifications };
+export { technologies, experiences, projects, certifications };

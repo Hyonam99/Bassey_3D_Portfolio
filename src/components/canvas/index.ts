@@ -1,5 +1,4 @@
-import EarthCanvas from "./Earth";
 import BallCanvas from "./Ball";
-import StarsCanvas from "./Stars";
+import { EarthCanvas, StarsCanvas } from "./LazyCanvas";
 
 export { EarthCanvas, BallCanvas, StarsCanvas };
