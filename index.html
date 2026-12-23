@@ -25,11 +25,11 @@
 		<meta name="author" content="Bassey Hyonam Victor" />
 		<meta name="robots" content="index, follow" />
 		<meta name="theme-color" content="#050816" />
-		<link rel="canonical" href="https://hyonam-portfolio.com.ng/" />
+		<link rel="canonical" href="https://www.hyonam-portfolio.com.ng/" />
 
 		<!-- Open Graph -->
 		<meta property="og:type" content="website" />
-		<meta property="og:url" content="https://hyonam-portfolio.com.ng/" />
+		<meta property="og:url" content="https://www.hyonam-portfolio.com.ng/" />
 		<meta
 			property="og:title"
 			content="Bassey Hyonam Victor | Frontend Engineer — React, Next.js & TypeScript"
@@ -38,11 +38,18 @@
 			property="og:description"
 			content="Frontend Engineer with 4+ years of experience building high-performance web and mobile apps with React, Next.js, React Native and TypeScript. Based in Lagos, Nigeria — available for remote and hybrid roles worldwide."
 		/>
-		<meta property="og:image" content="https://hyonam-portfolio.com.ng/logo.svg" />
+		<meta property="og:image" content="https://www.hyonam-portfolio.com.ng/og-image.png" />
+		<meta property="og:image:type" content="image/png" />
+		<meta property="og:image:width" content="1200" />
+		<meta property="og:image:height" content="630" />
+		<meta
+			property="og:image:alt"
+			content="Bassey Hyonam Victor, Frontend Engineer. React, Next.js, React Native, TypeScript. Lagos, Nigeria."
+		/>
 		<meta property="og:locale" content="en_NG" />
 
 		<!-- Twitter -->
-		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:card" content="summary_large_image" />
 		<meta
 			name="twitter:title"
 			content="Bassey Hyonam Victor | Frontend Engineer — React, Next.js & TypeScript"
@@ -51,7 +58,11 @@
 			name="twitter:description"
 			content="Frontend Engineer with 4+ years of experience building high-performance web and mobile apps with React, Next.js, React Native and TypeScript. Based in Lagos, Nigeria — available for remote and hybrid roles worldwide."
 		/>
-		<meta name="twitter:image" content="https://hyonam-portfolio.com.ng/logo.svg" />
+		<meta name="twitter:image" content="https://www.hyonam-portfolio.com.ng/og-image.png" />
+		<meta
+			name="twitter:image:alt"
+			content="Bassey Hyonam Victor, Frontend Engineer. React, Next.js, React Native, TypeScript. Lagos, Nigeria."
+		/>
 
 		<!-- Structured data -->
 		<script type="application/ld+json">
@@ -61,7 +72,7 @@
 				"name": "Bassey Hyonam Victor",
 				"alternateName": "Hyonam Bassey",
 				"jobTitle": "Frontend Engineer",
-				"url": "https://hyonam-portfolio.com.ng/",
+				"url": "https://www.hyonam-portfolio.com.ng/",
 				"email": "mailto:victorbassey767@gmail.com",
 				"address": {
 					"@type": "PostalAddress",
@@ -95,7 +106,81 @@
 		</script>
 	</head>
 	<body>
-		<div id="root"></div>
+		<style>
+			body {
+				background: #050816;
+			}
+			.no-js {
+				max-width: 48rem;
+				margin: 0 auto;
+				padding: 2rem 1.5rem;
+				color: #f3f3f3;
+				line-height: 1.6;
+			}
+			.no-js a {
+				color: #c9b5ff;
+			}
+			.no-js h2 {
+				margin-top: 2rem;
+			}
+		</style>
+		<!--
+			Plain-HTML version of the page for crawlers, link previews and visitors
+			without JavaScript. React replaces it on load. Keep it in step with
+			src/constants/mocked-data.ts.
+		-->
+		<div id="root">
+			<main class="no-js">
+				<h1>Bassey Hyonam Victor</h1>
+				<p>
+					Frontend Engineer building web and mobile apps with React,
+					Next.js, React Native and TypeScript. Based in Lagos, Nigeria,
+					open to remote roles with global teams and hybrid roles in
+					Nigeria.
+				</p>
+				<p>
+					<a href="/resume/Bassey-Hyonam-Frontend-Resume.pdf">Resume (PDF)</a>
+					·
+					<a href="https://www.linkedin.com/in/hyonam-bassey-482191207">LinkedIn</a>
+					·
+					<a href="https://github.com/Hyonam99">GitHub</a>
+					·
+					<a href="mailto:victorbassey767@gmail.com">victorbassey767@gmail.com</a>
+				</p>
+
+				<h2>Experience</h2>
+				<ul>
+					<li>
+						<strong>Frontend Engineer, Sproxil</strong> (Jan 2025 to
+						present, Lagos, hybrid). Leads frontend development of the
+						Sproxil Track &amp; Trace platform (PWA and web) with GS1 and
+						NAFDAC integrations; built an enterprise survey platform with
+						conditional logic and a call-centre portal.
+					</li>
+					<li>
+						<strong>Frontend Developer, CodeBoulevard Systems</strong>
+						(Apr 2023 to Dec 2024, remote). Built Carmpus, a Next.js
+						learning management system with server-side rendering.
+					</li>
+					<li>
+						<strong>Frontend Developer Intern, TIIDELab</strong> (Apr 2022
+						to Dec 2022, Lagos). Built a crowdfunding platform with
+						React.
+					</li>
+				</ul>
+
+				<h2>Projects</h2>
+				<ul>
+					<li><a href="https://aisha.ng/">Aisha</a>: AI health assistant on WhatsApp.</li>
+					<li>Sproxil Track &amp; Trace: anti-counterfeit supply-chain traceability (internal).</li>
+					<li><a href="https://carmpus.io/">Carmpus</a>: learning hub with CBT and LMS features, built with Next.js.</li>
+					<li>Enterprise survey platform: survey builder with conditional logic and branching (internal).</li>
+					<li><a href="https://oscwell-commerce.vercel.app/">Visionwell</a>: contact-lens storefront.</li>
+					<li>Call-centre portal: third-party calling and contact management (internal).</li>
+					<li><a href="https://github.com/Hyonam99/fx-factor">Fx-Factor</a>: forex community platform with TradingView charts.</li>
+				</ul>
+			</main>
+		</div>
 		<script type="module" src="/src/main.tsx"></script>
 	</body>
 </html>
