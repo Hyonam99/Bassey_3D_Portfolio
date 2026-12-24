@@ -17,7 +17,7 @@ const Hero = () => {
 						<span className="text-[#915eff]">Hyonam</span>
 					</h1>
 					<p className="mb-2 text-white text-[20px] sm:text-[24px] font-bold max-w-3xl">
-						Product-minded frontend engineer.
+						Product &amp; business-minded frontend engineer.
 					</p>
 					<p className="mb-5 text-secondary text-[17px] max-w-3xl leading-[28px]">
 						I build supply-chain, health and marketplace products for
