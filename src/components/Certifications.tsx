@@ -154,7 +154,7 @@ const CredentialRow = ({
 			} hover:border-l-[#915eff] transition-colors`}
 		>
 			<div
-				className={`flex items-center gap-4 p-4 ${
+				className={`flex flex-wrap items-start gap-x-4 gap-y-3 p-4 sm:flex-nowrap sm:items-center ${
 					expandable ? "cursor-pointer" : ""
 				}`}
 				onClick={() => {
@@ -176,7 +176,12 @@ const CredentialRow = ({
 					<PiCertificateLight size={26} className="text-secondary" />
 				</div>
 
-				<div className="flex-1 min-w-0">
+				{/*
+				  On mobile the basis claims the rest of the icon's line (icon 3rem
+				  + gap 1rem), so the badges below are pushed onto their own row
+				  instead of squeezing the title down to one word per line.
+				*/}
+				<div className="min-w-0 flex-1 basis-[calc(100%-4rem)] sm:basis-0">
 					<h3 className="text-white text-[17px] font-bold leading-snug">
 						{certification.title}
 					</h3>
@@ -193,22 +198,28 @@ const CredentialRow = ({
 					)}
 				</div>
 
-				{expandable && (
-					<span className="shrink-0 inline-flex items-center gap-1 text-[11px] text-secondary border border-[#2a2550] px-2 py-1 rounded">
-						<PiImagesLight size={14} />
-						{images.length}
-					</span>
-				)}
+				{/*
+				  basis-full drops the badges onto their own row on mobile; the
+				  left padding lines them up under the text rather than the icon.
+				*/}
+				<div className="flex shrink-0 items-center gap-2 basis-full pl-16 sm:basis-auto sm:pl-0">
+					{expandable && (
+						<span className="shrink-0 inline-flex items-center gap-1 text-[11px] text-secondary border border-[#2a2550] px-2 py-1 rounded">
+							<PiImagesLight size={14} />
+							{images.length}
+						</span>
+					)}
 
-				<span
-					className={`shrink-0 text-[11px] uppercase tracking-widest px-3 py-1 rounded border ${
-						certification.status === "Certified"
-							? "text-[#00cea8] border-[#00cea8]"
-							: "text-secondary border-secondary"
-					}`}
-				>
-					{certification.status}
-				</span>
+					<span
+						className={`shrink-0 text-[11px] uppercase tracking-widest px-3 py-1 rounded border ${
+							certification.status === "Certified"
+								? "text-[#00cea8] border-[#00cea8]"
+								: "text-secondary border-secondary"
+						}`}
+					>
+						{certification.status}
+					</span>
+				</div>
 			</div>
 
 			<AnimatePresence initial={false}>
