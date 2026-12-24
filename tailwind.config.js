@@ -4,16 +4,23 @@ export default {
   mode: "jit",
   theme: {
     extend: {
+      // Colours come from CSS variables so each band of the page can be
+      // dark (.theme-dark, the default) or light (.theme-light).
       colors: {
-        primary: "#050816",
-        secondary: "#aaa6c3",
-        tertiary: "#151030",
-        "black-100": "#100d25",
+        primary: "rgb(var(--c-primary) / <alpha-value>)",
+        secondary: "rgb(var(--c-secondary) / <alpha-value>)",
+        tertiary: "rgb(var(--c-tertiary) / <alpha-value>)",
+        white: "rgb(var(--c-ink) / <alpha-value>)",
+        soft: "rgb(var(--c-soft) / <alpha-value>)",
+        line: "rgb(var(--c-line) / <alpha-value>)",
+        accent: "rgb(var(--c-accent) / <alpha-value>)",
+        mint: "rgb(var(--c-mint) / <alpha-value>)",
+        "black-100": "rgb(var(--c-black-100) / <alpha-value>)",
         "black-200": "#090325",
-        "white-100": "#f3f3f3",
+        "white-100": "rgb(var(--c-soft) / <alpha-value>)",
       },
       boxShadow: {
-        card: "0px 35px 120px -15px #211e35",
+        card: "0px 35px 120px -15px rgb(var(--c-shadow))",
       },
       screens: {
         xs: "450px",

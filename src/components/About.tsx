@@ -30,7 +30,7 @@ const About = () => {
 				recommend how to fit our scanner toolkit into them. The feedback
 				I build from comes straight from the people using the product. I review code, mentor developers, and work closely with
 				design, QA and backend teams. I&#39;m open to frontend and
-				product engineering roles — remote with global teams, or on-site
+				product engineering roles: remote with global teams, or on-site
 				and hybrid in Lagos, Nigeria.
 			</motion.p>
 		</>

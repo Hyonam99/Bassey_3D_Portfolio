@@ -2,6 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme bands. The page is dark by default; .theme-light turns a band into
+   paper with ink text. Values are RGB channels for Tailwind's colours. */
+:root,
+.theme-dark {
+  --c-primary: 5 8 22;
+  --c-secondary: 170 166 195;
+  --c-tertiary: 21 16 48;
+  --c-ink: 255 255 255;
+  --c-soft: 223 217 255;
+  --c-line: 42 37 80;
+  --c-accent: 145 94 255;
+  --c-mint: 0 206 168;
+  --c-black-100: 16 13 37;
+  --c-shadow: 33 30 53;
+  --c-link-line: 74 67 128;
+  --c-link-hover: 201 181 255;
+}
+
+.theme-light {
+  --c-primary: 244 243 248;
+  --c-secondary: 85 82 104;
+  --c-tertiary: 255 255 255;
+  --c-ink: 20 17 38;
+  --c-soft: 52 47 80;
+  --c-line: 221 218 233;
+  --c-accent: 100 56 224;
+  --c-mint: 0 122 99;
+  --c-black-100: 235 233 244;
+  --c-shadow: 205 200 228;
+  --c-link-line: 170 160 215;
+  --c-link-hover: 100 56 224;
+  color: rgb(var(--c-ink));
+}
+
+.theme-light,
+.theme-light * {
+  color-scheme: light;
+}
+
+.theme-light .vertical-timeline::before {
+  background: rgb(var(--c-line));
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -277,17 +320,17 @@
 
 /* Underlined text link for the dark theme; the underline turns violet on hover. */
 .text-link {
-  color: #ffffff;
+  color: rgb(var(--c-ink));
   text-decoration: underline;
-  text-decoration-color: #4a4380;
+  text-decoration-color: rgb(var(--c-link-line));
   text-decoration-thickness: 1px;
   text-underline-offset: 4px;
   transition: color 0.2s, text-decoration-color 0.2s;
 }
 
 .text-link:hover {
-  color: #c9b5ff;
-  text-decoration-color: #915eff;
+  color: rgb(var(--c-link-hover));
+  text-decoration-color: rgb(var(--c-accent));
 }
 
 /* Hero background: a violet haze drifting across the dark page, fading into
@@ -337,4 +380,29 @@
 .hero-bar:focus-visible {
   outline: 2px solid #ffffff;
   outline-offset: 3px;
+}
+
+/* Darker tag gradients on light bands, so tags stay readable on white. */
+.theme-light .orange-text-gradient {
+  background: linear-gradient(to top, #c2410c, #b45309);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.theme-light .green-text-gradient {
+  background: linear-gradient(to top, #047857, #0f766e);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.theme-light .blue-text-gradient {
+  background: linear-gradient(to top, #1d4ed8, #0369a1);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+.theme-light .pink-text-gradient {
+  background: linear-gradient(to top, #be185d, #a21caf);
+  -webkit-background-clip: text;
+  background-clip: text;
 }

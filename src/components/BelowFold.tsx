@@ -10,11 +10,17 @@ import { StarsCanvas } from "./canvas";
 // paints before this code has downloaded.
 const BelowFold = () => (
 	<>
-		<Experience />
-		<SelectedWork />
-		<Tech />
-		<Projects />
-		<Certifications />
+		<div className="theme-light bg-primary">
+			<Experience />
+		</div>
+		<div className="theme-dark bg-primary">
+			<SelectedWork />
+		</div>
+		<div className="theme-light bg-primary">
+			<Tech />
+			<Projects />
+			<Certifications />
+		</div>
 		<div className="relative z-0">
 			<Contact />
 			<StarsCanvas />

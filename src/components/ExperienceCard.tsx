@@ -14,8 +14,8 @@ const ExperienceCard = () => (
 
       <VerticalTimelineElement
         key={experience.title}
-        contentStyle={{ background: "#1d1836", color: "#fff" }}
-        contentArrowStyle={{ borderRight: "7px solid #232631" }}
+        contentStyle={{ background: "rgb(var(--c-tertiary))", color: "rgb(var(--c-ink))", boxShadow: "0 3px 0 rgb(var(--c-line))" }}
+        contentArrowStyle={{ borderRight: "7px solid rgb(var(--c-tertiary))" }}
         date={experience.date}
         iconStyle={{ background: experience.iconBg }}
         // icon={

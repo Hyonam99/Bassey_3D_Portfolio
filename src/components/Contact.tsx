@@ -75,7 +75,7 @@ const Contact = () => (
 
 export const Footer = () => (
 	<footer className={`${styles.paddingX} mx-auto max-w-7xl`}>
-		<div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#2a2550] py-8 text-[14px] text-secondary">
+		<div className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-8 text-[14px] text-secondary">
 			<p>&copy; {new Date().getFullYear()} Bassey Hyonam Victor</p>
 			<a href="#main" className="text-link">
 				Back to top
