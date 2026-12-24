@@ -12,9 +12,9 @@ const BelowFold = () => (
 	<>
 		<Experience />
 		<SelectedWork />
+		<Tech />
 		<Projects />
 		<Certifications />
-		<Tech />
 		<div className="relative z-0">
 			<Contact />
 			<StarsCanvas />
