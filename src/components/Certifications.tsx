@@ -227,7 +227,7 @@ const CredentialRow = ({
 									alt={`${certification.title} certificate ${
 										imageIndex + 1
 									} of ${images.length}`}
-									className="w-full max-w-2xl mx-auto rounded"
+									className="block w-full h-[280px] sm:h-[400px] md:h-[480px] object-contain mx-auto rounded"
 								/>
 								{images.length > 1 && (
 									<>
