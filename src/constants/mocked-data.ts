@@ -65,62 +65,77 @@ export const navLinks: NavLink[] = [
 const technologies: Technology[] = [
 	{
 		name: "HTML 5",
+		group: "Frontend",
 		icon: html,
 	},
 	{
 		name: "CSS 3",
+		group: "Frontend",
 		icon: css,
 	},
 	{
 		name: "JavaScript",
+		group: "Frontend",
 		icon: javascript,
 	},
 	{
 		name: "TypeScript",
+		group: "Frontend",
 		icon: typescript,
 	},
 	{
 		name: "React JS",
+		group: "Frontend",
 		icon: reactjs,
 	},
 	{
 		name: "React Native",
+		group: "Mobile",
 		icon: reactjs,
 	},
 	{
 		name: "Expo",
+		group: "Mobile",
 		icon: expo,
 	},
 	{
 		name: "Next JS",
+		group: "Frontend",
 		icon: nextjs,
 	},
 	{
 		name: "Redux Toolkit",
+		group: "State and data",
 		icon: redux,
 	},
 	{
 		name: "Tailwind CSS",
+		group: "Frontend",
 		icon: tailwind,
 	},
 	{
 		name: "Chakra UI",
+		group: "Frontend",
 		icon: chakra,
 	},
 	{
 		name: "Evergreen UI",
+		group: "Frontend",
 		icon: evergreen,
 	},
 	{
 		name: "Jest & RTL",
+		group: "Quality and delivery",
 		icon: jest,
 	},
 	{
 		name: "Git",
+		group: "Quality and delivery",
 		icon: git,
 	},
 	{
 		name: "Docker",
+		group: "Quality and delivery",
 		icon: docker,
 	},
 ];

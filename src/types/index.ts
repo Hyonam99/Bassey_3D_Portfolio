@@ -5,9 +5,12 @@ export interface NavLink {
 	title: string;
 }
 
+export type TechGroup = "Frontend" | "Mobile" | "State and data" | "Quality and delivery";
+
 export interface Technology {
 	name: string;
 	icon: string;
+	group: TechGroup;
 }
 
 export interface ExperienceItem {
@@ -52,11 +55,6 @@ export interface ProjectLink {
 
 export interface ProjectCardProps extends Project {
 	index: number;
-}
-
-export interface BallCanvasProps {
-	icon: string;
-	name: string;
 }
 
 export interface WindowSize {

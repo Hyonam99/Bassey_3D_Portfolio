@@ -11,10 +11,10 @@ import { StarsCanvas } from "./canvas";
 const BelowFold = () => (
 	<>
 		<Experience />
-		<Tech />
 		<SelectedWork />
 		<Projects />
 		<Certifications />
+		<Tech />
 		<div className="relative z-0">
 			<Contact />
 			<StarsCanvas />
