@@ -175,6 +175,7 @@ const projects: Project[] = [
 	// The owner will send these notes; until then the card stays a summary.
 	{
 		name: "Sproxil Track & Trace",
+		featured: true,
 		role: "Frontend lead · on-site client rollout",
 		description:
 			"Anti-counterfeit traceability system: a kiosk-mode React Native app on dedicated factory devices, where operators commission serials, pack and ship products, plus an admin web portal, integrated with GS1 and NAFDAC. I also train client teams at their factories and map their supply chain and production process to recommend how they use the scanner toolkit.",
@@ -203,7 +204,31 @@ const projects: Project[] = [
 		company: "Sproxil",
 	},
 	{
+		name: "Enterprise Survey Platform",
+		featured: true,
+		role: "Frontend lead · built version one",
+		description:
+			"Survey builder for complex research: conditional logic, dynamic question flows, validation and branching rules. Version one runs Sproxil's internal data collection; version two is planned for public launch.",
+		tags: [
+			{
+				name: "React.js",
+				color: "orange-text-gradient",
+			},
+			{
+				name: "TypeScript",
+				color: "green-text-gradient",
+			},
+			{
+				name: "Redux",
+				color: "pink-text-gradient",
+			},
+		],
+		internal: true,
+		company: "Sproxil",
+	},
+	{
 		name: "Tour Mobile",
+		featured: true,
 		role: "Built the entire customer app",
 		description:
 			"Consumer app for Tour, a Lagos marketplace for events, stays, places and car rentals. I built the whole React Native app for end users: onboarding, discovery, booking, payments, experiences and in-app ads. Live on the App Store and Google Play.",
@@ -240,28 +265,6 @@ const projects: Project[] = [
 				href: "https://play.google.com/store/apps/details?id=com.tourafrica.tour",
 			},
 		],
-	},
-	{
-		name: "Enterprise Survey Platform",
-		role: "Frontend lead · built version one",
-		description:
-			"Survey builder for complex research: conditional logic, dynamic question flows, validation and branching rules. Version one runs Sproxil's internal data collection; version two is planned for public launch.",
-		tags: [
-			{
-				name: "React.js",
-				color: "orange-text-gradient",
-			},
-			{
-				name: "TypeScript",
-				color: "green-text-gradient",
-			},
-			{
-				name: "Redux",
-				color: "pink-text-gradient",
-			},
-		],
-		internal: true,
-		company: "Sproxil",
 	},
 	{
 		name: "Aisha",

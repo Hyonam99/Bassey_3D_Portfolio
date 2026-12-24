@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect } from "react";
+import ErrorBoundary from "./components/ErrorBoundary";
 import { useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -33,9 +34,20 @@ const App = () => {
 			<main id="main" tabIndex={-1}>
 				<Hero />
 				<About />
-				<Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
-					<BelowFold />
-				</Suspense>
+				<ErrorBoundary
+					fallback={
+						<p className="mx-auto max-w-7xl px-6 py-16 text-secondary sm:px-16">
+							The rest of this page didn&#39;t load.{" "}
+							<a href="/" className="text-link">
+								Reload the page
+							</a>
+						</p>
+					}
+				>
+					<Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+						<BelowFold />
+					</Suspense>
+				</ErrorBoundary>
 			</main>
 		</div>
 	);

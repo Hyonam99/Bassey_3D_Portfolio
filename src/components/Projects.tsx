@@ -15,6 +15,8 @@ import "swiper/css/bundle";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
+const otherProjects = projects.filter((project) => !project.featured);
+
 const Projects = () => {
 	const [windowSize, setWindowSize] = useState<WindowSize>(getWindowSize());
 
@@ -33,8 +35,8 @@ const Projects = () => {
 	return (
 		<>
 			<motion.div variants={textVariant()}>
-				<p className={styles.sectionSubText}>What i have done so far...</p>
-				<h2 className={styles.sectionHeadText}>Projects.</h2>
+				<p className={styles.sectionSubText}>Other things I have worked on...</p>
+				<h2 className={styles.sectionHeadText}>More projects.</h2>
 			</motion.div>
 
 			<div className="w-full flex">
@@ -81,7 +83,7 @@ const Projects = () => {
 					navigation={true}
 					modules={[Grid, Pagination, Navigation]}
 				>
-					{projects.map((project, i) => (
+					{otherProjects.map((project, i) => (
 						<SwiperSlide key={`project-${project.name}-${i}`}>
 							<ProjectCard index={i} {...project} />
 						</SwiperSlide>
@@ -98,4 +100,4 @@ function getWindowSize(): WindowSize {
 }
 
 export { Projects };
-export default LayoutWrapper(Projects, "projects");
+export default LayoutWrapper(Projects, "more-projects");

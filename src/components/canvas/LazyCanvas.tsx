@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import ErrorBoundary from "../ErrorBoundary";
 
 // three.js, @react-three/fiber and drei live in a separate chunk that is only
 // fetched when the 3D scene is about to scroll into view.
@@ -34,9 +35,11 @@ export const EarthCanvas = () => {
 	return (
 		<div ref={ref} className="w-full h-full" aria-hidden="true">
 			{near && (
-				<Suspense fallback={null}>
-					<Earth />
-				</Suspense>
+				<ErrorBoundary fallback={null}>
+					<Suspense fallback={null}>
+						<Earth />
+					</Suspense>
+				</ErrorBoundary>
 			)}
 		</div>
 	);
@@ -51,9 +54,11 @@ export const StarsCanvas = () => {
 			aria-hidden="true"
 		>
 			{near && (
-				<Suspense fallback={null}>
-					<Stars />
-				</Suspense>
+				<ErrorBoundary fallback={null}>
+					<Suspense fallback={null}>
+						<Stars />
+					</Suspense>
+				</ErrorBoundary>
 			)}
 		</div>
 	);

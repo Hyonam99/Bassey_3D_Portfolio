@@ -274,3 +274,18 @@
   outline: 2px solid #915eff;
   outline-offset: 3px;
 }
+
+/* Underlined text link for the dark theme; the underline turns violet on hover. */
+.text-link {
+  color: #ffffff;
+  text-decoration: underline;
+  text-decoration-color: #4a4380;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition: color 0.2s, text-decoration-color 0.2s;
+}
+
+.text-link:hover {
+  color: #c9b5ff;
+  text-decoration-color: #915eff;
+}

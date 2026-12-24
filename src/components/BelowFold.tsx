@@ -1,8 +1,9 @@
 import Experience from "./Experience";
 import Tech from "./Tech";
+import SelectedWork from "./SelectedWork";
 import Projects from "./Projects";
 import Certifications from "./Certifications";
-import Contact from "./Contact";
+import Contact, { Footer } from "./Contact";
 import { StarsCanvas } from "./canvas";
 
 // Everything below the first screen, loaded as its own chunk so the hero
@@ -11,12 +12,14 @@ const BelowFold = () => (
 	<>
 		<Experience />
 		<Tech />
+		<SelectedWork />
 		<Projects />
 		<Certifications />
 		<div className="relative z-0">
 			<Contact />
 			<StarsCanvas />
 		</div>
+		<Footer />
 	</>
 );
 

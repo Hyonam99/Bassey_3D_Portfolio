@@ -28,6 +28,8 @@ export interface Project {
 	name: string;
 	description: string;
 	tags: ProjectTag[];
+	/** Shown in Selected work; the rest go in the More projects slider. */
+	featured?: boolean;
 	image?: string;
 	/** Describes the screenshot; defaults to "<name> screenshot". */
 	imageAlt?: string;
