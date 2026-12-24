@@ -1,9 +1,9 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import ErrorBoundary from "../ErrorBoundary";
 
 // three.js, @react-three/fiber and drei live in a separate chunk that is only
 // fetched when the 3D scene is about to scroll into view.
 const Earth = lazy(() => import("./Earth"));
+const Stars = lazy(() => import("./Stars"));
 
 const useNearViewport = <T extends HTMLElement>(rootMargin = "400px") => {
 	const ref = useRef<T>(null);
@@ -34,11 +34,26 @@ export const EarthCanvas = () => {
 	return (
 		<div ref={ref} className="w-full h-full" aria-hidden="true">
 			{near && (
-				<ErrorBoundary fallback={null}>
-					<Suspense fallback={null}>
-						<Earth />
-					</Suspense>
-				</ErrorBoundary>
+				<Suspense fallback={null}>
+					<Earth />
+				</Suspense>
+			)}
+		</div>
+	);
+};
+
+export const StarsCanvas = () => {
+	const { ref, near } = useNearViewport<HTMLDivElement>();
+	return (
+		<div
+			ref={ref}
+			className="w-full h-auto absolute inset-0 z-[-1]"
+			aria-hidden="true"
+		>
+			{near && (
+				<Suspense fallback={null}>
+					<Stars />
+				</Suspense>
 			)}
 		</div>
 	);

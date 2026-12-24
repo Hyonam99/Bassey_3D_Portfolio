@@ -1,54 +1,71 @@
-import { PiArrowDown } from "react-icons/pi";
+import { styles } from "../styles";
 
-const Hero = () => (
-	<section
-		id="top"
-		aria-labelledby="hero-heading"
-		className="mx-auto max-w-page px-6 md:px-10 pt-14 pb-12 md:pt-24 md:pb-16"
-	>
-		<p className="text-sm text-muted">
-			Bassey Hyonam Victor. Lagos, Nigeria, working with teams worldwide.
-		</p>
-		<h1
-			id="hero-heading"
-			className="mt-6 text-[2.6rem] leading-[1.06] tracking-[-0.02em] sm:text-6xl lg:text-7xl"
-		>
-			Product &amp; <span className="whitespace-nowrap">business-minded</span>{" "}
-			frontend engineer.
-		</h1>
-		<p className="mt-6 max-w-[54ch] text-lg text-muted md:text-xl">
-			I lead technical direction across 9 products and 5 developers at
-			Sproxil, from factory-floor traceability to booking apps.
-		</p>
-		<div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-			<a
-				href="#projects"
-				className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-medium text-paper transition-colors hover:bg-accent active:scale-[0.98]"
+const Hero = () => {
+	return (
+		<section className="w-full mx-auto">
+			<div
+				className={`${styles.paddingX} max-w-7xl mx-auto flex flex-row items-start gap-5`}
 			>
-				See my work
-				<PiArrowDown size={16} aria-hidden="true" />
-			</a>
-			<a href="/resume/Bassey-Hyonam-Frontend-Resume.pdf" className="text-link text-sm">
-				Download CV
-			</a>
-			<a
-				href="https://www.linkedin.com/in/hyonam-bassey-482191207"
-				target="_blank"
-				rel="noopener noreferrer"
-				className="text-link text-sm"
-			>
-				LinkedIn
-			</a>
-			<a
-				href="https://github.com/Hyonam99"
-				target="_blank"
-				rel="noopener noreferrer"
-				className="text-link text-sm"
-			>
-				GitHub
-			</a>
-		</div>
-	</section>
-);
+				<div className="flex flex-col justify-center items-center mt-5">
+					<div className="w-5 h-5 rounded-full bg-[#915eff]" />
+					<div className="w-1 sm:h-60 h-30 violet-gradient" />
+				</div>
+
+				<div>
+					<h1 className={`${styles.heroHeadText} text-white`}>
+						Hi, I&#39;m{" "}
+						<span className="text-[#915eff]">Hyonam</span>
+					</h1>
+					<p className="mb-2 text-white text-[20px] sm:text-[24px] font-bold max-w-3xl">
+						Product &amp; business-minded frontend engineer.
+					</p>
+					<p className="mb-5 text-secondary text-[17px] max-w-3xl leading-[28px]">
+						I build supply-chain, health and marketplace products for
+						web and mobile, from GS1 and NAFDAC traceability to a React
+						Native booking app, and I work from the business problem
+						to the shipped product. At Sproxil I lead technical
+						direction across 9 products and manage 5 developers.
+						Based in Lagos, Nigeria, working with teams worldwide.
+					</p>
+
+					<div className="flex flex-wrap justify-start gap-4 items-center">
+						<a
+							href="#projects"
+							className="bg-[#7f4ff0] hover:bg-[#6d3fe0] transition-colors py-2 px-6 mt-1 w-fit text-white font-bold rounded-lg text-center"
+						>
+							See my work
+						</a>
+						<a
+							href="/resume/Bassey-Hyonam-Frontend-Resume.pdf"
+							target="_blank"
+							rel="noreferrer"
+							className="bg-[#1d1836] py-2 px-6 mt-1 w-fit
+            text-white font-bold rounded-lg text-center"
+							download
+						>
+							Download resume
+						</a>
+						<a
+							href="https://www.linkedin.com/in/hyonam-bassey-482191207"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="mt-1 text-white underline"
+						>
+							LinkedIn
+						</a>
+						<a
+							href="https://github.com/Hyonam99"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="mt-1 text-white underline"
+						>
+							GitHub
+						</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	);
+};
 
 export default Hero;

@@ -1,22 +1,28 @@
 import { useEffect, useState } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import {
-	PiArrowsOut,
-	PiCaretDown,
-	PiCaretLeft,
-	PiCaretRight,
-	PiDownloadSimple,
-	PiX,
-} from "react-icons/pi";
-import Section from "./Section";
+import { AnimatePresence, motion } from "framer-motion";
+import LayoutWrapper from "../Layout/LayoutWrapper";
 import { certifications } from "../constants/mocked-data";
+import { styles } from "../styles";
+import { fadeIn, textVariant } from "../utils/motion";
+import { PiCertificateLight, PiImagesLight } from "react-icons/pi";
+import {
+	HiOutlineDownload,
+	HiOutlineX,
+	HiOutlineChevronLeft,
+	HiOutlineChevronRight,
+} from "react-icons/hi";
+import { CgArrowsExpandRight } from "react-icons/cg";
 import type { Certification } from "../types";
 
-const arrowClass =
-	"absolute top-1/2 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-rule bg-paper text-ink transition-colors hover:text-accent";
-
-const SliderArrows = ({ onPrev, onNext }: { onPrev: () => void; onNext: () => void }) => (
+const SliderArrows = ({
+	onPrev,
+	onNext,
+}: {
+	onPrev: () => void;
+	onNext: () => void;
+}) => (
 	<>
 		<button
 			type="button"
@@ -25,9 +31,9 @@ const SliderArrows = ({ onPrev, onNext }: { onPrev: () => void; onNext: () => vo
 				event.stopPropagation();
 				onPrev();
 			}}
-			className={`${arrowClass} left-2`}
+			className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black-100/80 border border-[#2a2550] text-secondary hover:text-white flex justify-center items-center transition-colors"
 		>
-			<PiCaretLeft size={18} aria-hidden="true" />
+			<HiOutlineChevronLeft size={20} />
 		</button>
 		<button
 			type="button"
@@ -36,9 +42,9 @@ const SliderArrows = ({ onPrev, onNext }: { onPrev: () => void; onNext: () => vo
 				event.stopPropagation();
 				onNext();
 			}}
-			className={`${arrowClass} right-2`}
+			className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black-100/80 border border-[#2a2550] text-secondary hover:text-white flex justify-center items-center transition-colors"
 		>
-			<PiCaretRight size={18} aria-hidden="true" />
+			<HiOutlineChevronRight size={20} />
 		</button>
 	</>
 );
@@ -61,8 +67,10 @@ const CertificatePreviewModal = ({
 	useEffect(() => {
 		const handleKeyDown = (event: KeyboardEvent) => {
 			if (event.key === "Escape") onClose();
-			if (event.key === "ArrowLeft") setIndex((i) => (i - 1 + images.length) % images.length);
-			if (event.key === "ArrowRight") setIndex((i) => (i + 1) % images.length);
+			if (event.key === "ArrowLeft")
+				setIndex((i) => (i - 1 + images.length) % images.length);
+			if (event.key === "ArrowRight")
+				setIndex((i) => (i + 1) % images.length);
 		};
 		document.addEventListener("keydown", handleKeyDown);
 		document.body.style.overflow = "hidden";
@@ -73,140 +81,185 @@ const CertificatePreviewModal = ({
 	}, [onClose, images.length]);
 
 	return createPortal(
-		<div
+		<motion.div
+			initial={{ opacity: 0 }}
+			animate={{ opacity: 1 }}
 			role="dialog"
 			aria-modal="true"
 			aria-label={`${title} certificate preview`}
-			className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(10,10,12,0.82)] p-4 md:p-8"
+			className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-6"
 			onClick={onClose}
 		>
 			<div
-				className="relative flex h-[92vh] w-[94vw] flex-col rounded-[4px] border border-rule bg-paper p-4"
+				className="relative bg-primary border border-[#2a2550] rounded-2xl p-4 w-[92vw] h-[92vh] flex flex-col"
 				onClick={(event) => event.stopPropagation()}
 			>
 				<div className="flex items-center justify-between gap-4 pb-3">
-					<h3 className="truncate text-xl">
+					<h3 className="text-white text-[18px] font-bold truncate">
 						{title}
 						{images.length > 1 && (
-							<span className="ml-3 font-sans text-sm text-muted">
-								{index + 1} of {images.length}
+							<span className="text-secondary text-[14px] font-normal ml-3">
+								{index + 1} / {images.length}
 							</span>
 						)}
 					</h3>
 					<button
 						type="button"
 						aria-label="Close preview"
-						autoFocus
 						onClick={onClose}
-						className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-rule transition-colors hover:text-accent"
+						className="shrink-0 w-10 h-10 rounded-full bg-tertiary text-secondary hover:text-white flex justify-center items-center transition-colors"
 					>
-						<PiX size={20} aria-hidden="true" />
+						<HiOutlineX size={22} />
 					</button>
 				</div>
-				<div className="relative flex min-h-0 flex-1 items-center justify-center">
+				<div className="relative flex-1 min-h-0 flex justify-center items-center overflow-auto">
 					<img
 						src={images[index]}
-						alt={`${title} certificate ${index + 1} of ${images.length}`}
-						className="max-h-full max-w-full object-contain"
+						alt={`${title} certificate ${index + 1} of ${
+							images.length
+						}`}
+						className="max-w-full max-h-full object-contain rounded-lg"
 					/>
-					{images.length > 1 && <SliderArrows onPrev={prev} onNext={next} />}
+					{images.length > 1 && (
+						<SliderArrows onPrev={prev} onNext={next} />
+					)}
 				</div>
 			</div>
-		</div>,
+		</motion.div>,
 		document.body
 	);
 };
 
-const CredentialRow = ({ certification }: { certification: Certification }) => {
+const CredentialRow = ({
+	certification,
+	index,
+}: {
+	certification: Certification;
+	index: number;
+}) => {
 	const [expanded, setExpanded] = useState(false);
 	const [imageIndex, setImageIndex] = useState(0);
 	const [previewOpen, setPreviewOpen] = useState(false);
-	const reduceMotion = useReducedMotion();
 	const images = certification.images ?? [];
 	const expandable = images.length > 0;
-	const panelId = `cert-${certification.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
-	const prev = () => setImageIndex((i) => (i - 1 + images.length) % images.length);
+	const prev = () =>
+		setImageIndex((i) => (i - 1 + images.length) % images.length);
 	const next = () => setImageIndex((i) => (i + 1) % images.length);
 
-	const summary = (
-		<>
-			<span className="min-w-0 flex-1">
-				<span className="block font-serif text-2xl leading-tight">{certification.title}</span>
-				<span className="mt-1 block text-sm text-muted">{certification.issuer}</span>
-				{certification.note && (
-					<span className="block text-sm text-muted">{certification.note}</span>
-				)}
-			</span>
-			<span className="shrink-0 text-sm text-muted">
-				{certification.status === "In progress" ? <em>In progress</em> : "Certified"}
-			</span>
-			{expandable && (
-				<PiCaretDown
-					size={18}
-					aria-hidden="true"
-					className={`shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`}
-				/>
-			)}
-		</>
-	);
-
 	return (
-		<li className="border-t border-rule">
-			{expandable ? (
-				<button
-					type="button"
-					aria-expanded={expanded}
-					aria-controls={panelId}
-					onClick={() => setExpanded((value) => !value)}
-					className="flex w-full items-center gap-4 py-6 text-left transition-colors hover:text-accent"
+		<motion.div
+			variants={fadeIn("up", "spring", Math.min(index, 3) * 0.1, 0.6)}
+			className={`w-full rounded-lg border border-[#2a2550] bg-black-100 border-l-4 ${
+				expanded ? "border-l-[#915eff]" : "border-l-[#2a2550]"
+			} hover:border-l-[#915eff] transition-colors`}
+		>
+			<div
+				className={`flex items-center gap-4 p-4 ${
+					expandable ? "cursor-pointer" : ""
+				}`}
+				onClick={() => {
+					if (expandable) setExpanded((prevState) => !prevState);
+				}}
+				{...(expandable && {
+					role: "button",
+					tabIndex: 0,
+					"aria-expanded": expanded,
+					onKeyDown: (event: ReactKeyboardEvent<HTMLDivElement>) => {
+						if (event.key === "Enter" || event.key === " ") {
+							event.preventDefault();
+							setExpanded((prevState) => !prevState);
+						}
+					},
+				})}
+			>
+				<div className="w-12 h-12 shrink-0 rounded-md bg-tertiary flex justify-center items-center">
+					<PiCertificateLight size={26} className="text-secondary" />
+				</div>
+
+				<div className="flex-1 min-w-0">
+					<h3 className="text-white text-[17px] font-bold leading-snug">
+						{certification.title}
+					</h3>
+					<p className="text-[#915eff] text-[13px] tracking-wide m-0">
+						{certification.issuer}
+						{certification.note ? ` · ${certification.note}` : ""}
+					</p>
+					{expandable && (
+						<p className="text-secondary text-[11px] uppercase tracking-widest mt-1 m-0">
+							{expanded
+								? "▴ click to collapse"
+								: "▾ click to view certificates"}
+						</p>
+					)}
+				</div>
+
+				{expandable && (
+					<span className="shrink-0 inline-flex items-center gap-1 text-[11px] text-secondary border border-[#2a2550] px-2 py-1 rounded">
+						<PiImagesLight size={14} />
+						{images.length}
+					</span>
+				)}
+
+				<span
+					className={`shrink-0 text-[11px] uppercase tracking-widest px-3 py-1 rounded border ${
+						certification.status === "Certified"
+							? "text-[#00cea8] border-[#00cea8]"
+							: "text-secondary border-secondary"
+					}`}
 				>
-					{summary}
-				</button>
-			) : (
-				<div className="flex items-center gap-4 py-6">{summary}</div>
-			)}
+					{certification.status}
+				</span>
+			</div>
 
 			<AnimatePresence initial={false}>
 				{expandable && expanded && (
 					<motion.div
-						id={panelId}
-						initial={reduceMotion ? false : { height: 0, opacity: 0 }}
+						initial={{ height: 0, opacity: 0 }}
 						animate={{ height: "auto", opacity: 1 }}
-						exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
-						transition={{ duration: reduceMotion ? 0 : 0.3, ease: "easeInOut" }}
+						exit={{ height: 0, opacity: 0 }}
+						transition={{ duration: 0.3, ease: "easeInOut" }}
 						className="overflow-hidden"
 					>
-						<div className="pb-8">
-							<div className="relative rounded-[4px] border border-rule bg-surface p-3">
+						<div className="px-4 pb-4 flex flex-col gap-3">
+							<div className="relative border border-[#2a2550] rounded-md p-3 bg-primary">
 								<img
 									src={images[imageIndex]}
-									alt={`${certification.title} certificate ${imageIndex + 1} of ${images.length}`}
-									className="mx-auto block h-[280px] w-full rounded-[2px] object-contain sm:h-[400px] md:h-[480px]"
+									alt={`${certification.title} certificate ${
+										imageIndex + 1
+									} of ${images.length}`}
+									className="block w-full h-[280px] sm:h-[400px] md:h-[480px] object-contain mx-auto rounded"
 								/>
 								{images.length > 1 && (
 									<>
-										<SliderArrows onPrev={prev} onNext={next} />
-										<span className="absolute bottom-4 right-4 rounded-full border border-rule bg-paper px-2.5 py-0.5 text-xs">
-											{imageIndex + 1} of {images.length}
+										<SliderArrows
+											onPrev={prev}
+											onNext={next}
+										/>
+										<span className="absolute bottom-5 right-5 text-[11px] text-white bg-black-100/80 border border-[#2a2550] px-2 py-1 rounded">
+											{imageIndex + 1} / {images.length}
 										</span>
 									</>
 								)}
 							</div>
-							<div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+
+							<div className="flex flex-wrap gap-3">
 								<a
 									href={images[imageIndex]}
-									download={`${certification.title.replace(/\s+/g, "-")}-certificate-${imageIndex + 1}`}
-									className="text-link inline-flex items-center gap-1.5"
+									download={`${certification.title.replace(
+										/\s+/g,
+										"-"
+									)}-certificate-${imageIndex + 1}`}
+									className="inline-flex items-center gap-2 bg-tertiary text-white text-[13px] font-bold py-2 px-5 rounded-lg hover:bg-[#2a2550] transition-colors"
 								>
-									<PiDownloadSimple size={16} aria-hidden="true" />
+									<HiOutlineDownload size={17} />
 									Download
 								</a>
 								<button
 									type="button"
 									onClick={() => setPreviewOpen(true)}
-									className="text-link hidden items-center gap-1.5 md:inline-flex"
+									className="hidden md:inline-flex items-center gap-2 bg-tertiary text-white text-[13px] font-bold py-2 px-5 rounded-lg hover:bg-[#2a2550] transition-colors"
 								>
-									<PiArrowsOut size={16} aria-hidden="true" />
+									<CgArrowsExpandRight size={16} />
 									Full screen
 								</button>
 							</div>
@@ -223,18 +276,32 @@ const CredentialRow = ({ certification }: { certification: Certification }) => {
 					onClose={() => setPreviewOpen(false)}
 				/>
 			)}
-		</li>
+		</motion.div>
 	);
 };
 
-const Certifications = () => (
-	<Section id="certifications" title="Certifications">
-		<ul className="border-b border-rule">
-			{certifications.map((certification) => (
-				<CredentialRow key={certification.title} certification={certification} />
-			))}
-		</ul>
-	</Section>
-);
+const Certifications = () => {
+	return (
+		<>
+			<motion.div variants={textVariant()}>
+				<p className={styles.sectionSubText}>
+					&gt; Learning &amp; Contributions...
+				</p>
+				<h2 className={styles.sectionHeadText}>Certifications.</h2>
+			</motion.div>
 
-export default Certifications;
+			<div className="mt-10 flex flex-col gap-4">
+				{certifications.map((certification, index) => (
+					<CredentialRow
+						key={certification.title}
+						certification={certification}
+						index={index}
+					/>
+				))}
+			</div>
+		</>
+	);
+};
+
+export { Certifications };
+export default LayoutWrapper(Certifications, "certifications");
