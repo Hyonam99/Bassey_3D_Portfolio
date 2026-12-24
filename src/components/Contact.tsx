@@ -18,8 +18,8 @@ const Contact = () => {
 				<p className={styles.sectionSubText}>Get in touch</p>
 				<h2 className={styles.sectionHeadText}>Contact.</h2>
 				<p className="text-secondary mt-2">
-					Open to frontend engineering roles — remote with global
-					teams, or on-site and hybrid in Lagos, Nigeria.
+					Open to frontend and product engineering roles — remote with
+					global teams, or on-site and hybrid in Lagos, Nigeria.
 				</p>
 				<div className="flex flex-row flex-wrap justify-start gap-6 my-3">
 					<a
@@ -53,8 +53,26 @@ const Contact = () => {
 				</div>
 
 				<div className="text-secondary mt-4">
-					<p className="mb-2">victorbassey767@gmail.com</p>
-					<p>Call: 07079563898, Whatsapp: 08180387593</p>
+					<p className="mb-2">
+						<a href="mailto:victorbassey767@gmail.com" className="hover:text-white">
+							victorbassey767@gmail.com
+						</a>
+					</p>
+					<p>
+						Call:{" "}
+						<a href="tel:+2347079563898" className="hover:text-white">
+							+234 707 956 3898
+						</a>
+						{" · "}WhatsApp:{" "}
+						<a
+							href="https://wa.me/2348180387593"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="hover:text-white"
+						>
+							+234 818 038 7593
+						</a>
+					</p>
 				</div>
 			</motion.div>
 

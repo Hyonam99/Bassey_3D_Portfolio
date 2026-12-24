@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { fadeIn } from "../utils/motion";
 import { AiOutlineGithub, AiOutlineLink } from "react-icons/ai";
-import { PiBuildings } from "react-icons/pi";
+import { PiBuildings, PiDeviceMobile } from "react-icons/pi";
 import type { ProjectCardProps } from "../types";
 
 const ProjectCard = ({
@@ -14,7 +14,12 @@ const ProjectCard = ({
 	live_link,
 	internal,
 	company,
+	role,
+	platform,
+	links,
 }: ProjectCardProps) => {
+	const TileIcon = platform ? PiDeviceMobile : PiBuildings;
+	const tileLabel = platform ?? `Internal${company ? ` · ${company}` : ""}`;
 	return (
 		<motion.div variants={fadeIn("up", "spring", Math.min(index, 3) * 0.15, 0.6)}>
 			<section
@@ -34,9 +39,9 @@ const ProjectCard = ({
 						/>
 					) : (
 						<div className="w-full h-full rounded-2xl bg-primary border border-[#2a2550] flex flex-col justify-center items-center gap-3">
-							<PiBuildings size={44} className="text-secondary" />
+							<TileIcon size={44} className="text-secondary" aria-hidden="true" />
 							<p className="text-secondary text-[12px] uppercase tracking-widest m-0">
-								Internal{company ? ` · ${company}` : ""}
+								{tileLabel}
 							</p>
 						</div>
 					)}
@@ -91,9 +96,29 @@ const ProjectCard = ({
 							{name}
 						</h3>
 					)}
+					{role && (
+						<p className="text-[#915eff] text-[13px] font-bold uppercase tracking-wider mt-1 m-0">
+							{role}
+						</p>
+					)}
 					<p className="text-secondary text-[14px] mt-2">
 						{description}
 					</p>
+					{links && links.length > 0 && (
+						<p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[14px]">
+							{links.map((link) => (
+								<a
+									key={link.href + link.label}
+									href={link.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									className="text-white underline"
+								>
+									{link.label}
+								</a>
+							))}
+						</p>
+					)}
 				</div>
 				<div className="mt-4 flex flex-wrap gap-2">
 					{tags.map((tag) => (

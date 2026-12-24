@@ -17,7 +17,6 @@ import jest from './tech/jest.svg'
 import chakra from './tech/chakra-ui.webp'
 import expo from './tech/expo.svg'
 
-import fxfactor from "./fx-factor-snippet.webp";
 import visionwell from "./visionwell-snippet.webp";
 import carmpus from "./carmpus-snippet.webp";
 import aisha from "./aisha-snippet.webp";
@@ -41,7 +40,6 @@ export {
 	jest,
 	chakra,
 	expo,
-	fxfactor,
 	visionwell,
 	carmpus,
     aisha,

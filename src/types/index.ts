@@ -33,6 +33,17 @@ export interface Project {
 	live_link?: string;
 	internal?: boolean;
 	company?: string;
+	/** One line on what the owner did, shown under the title. */
+	role?: string;
+	/** Shown on the tile when there is no screenshot, e.g. "iOS & Android". */
+	platform?: string;
+	/** Extra text links under the description, e.g. app store pages. */
+	links?: ProjectLink[];
+}
+
+export interface ProjectLink {
+	label: string;
+	href: string;
 }
 
 export interface ProjectCardProps extends Project {

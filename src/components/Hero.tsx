@@ -16,17 +16,24 @@ const Hero = () => {
 						Hi, I&#39;m{" "}
 						<span className="text-[#915eff]">Hyonam</span>
 					</h1>
-					<p className="mb-5">
-						Frontend Engineer building high-performance web and
-						mobile apps{" "}
-						<br className="sm:block hidden" />
-						with React, Next.js, React Native &amp; TypeScript —
-						based in Lagos, Nigeria,{" "}
-						<br className="sm:block hidden" />
-						working with teams worldwide
+					<p className="mb-2 text-white text-[20px] sm:text-[24px] font-bold max-w-3xl">
+						Product-minded frontend engineer.
+					</p>
+					<p className="mb-5 text-secondary text-[17px] max-w-3xl leading-[28px]">
+						I build supply-chain, health and marketplace products for
+						web and mobile, from GS1 and NAFDAC traceability to a React
+						Native booking app, and I work from the business problem
+						to the shipped product. Based in Lagos, Nigeria, working
+						with teams worldwide.
 					</p>
 
 					<div className="flex flex-wrap justify-start gap-4 items-center">
+						<a
+							href="#projects"
+							className="bg-[#915eff] py-2 px-6 mt-1 w-fit text-white font-bold rounded-lg text-center"
+						>
+							See my work
+						</a>
 						<a
 							href="/resume/Bassey-Hyonam-Frontend-Resume.pdf"
 							target="_blank"
@@ -36,6 +43,22 @@ const Hero = () => {
 							download
 						>
 							Download resume
+						</a>
+						<a
+							href="https://www.linkedin.com/in/hyonam-bassey-482191207"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="mt-1 text-white underline"
+						>
+							LinkedIn
+						</a>
+						<a
+							href="https://github.com/Hyonam99"
+							target="_blank"
+							rel="noopener noreferrer"
+							className="mt-1 text-white underline"
+						>
+							GitHub
 						</a>
 					</div>
 				</div>

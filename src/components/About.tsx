@@ -15,18 +15,21 @@ const About = () => {
 				variants={fadeIn("", "", 0.1, 1)}
 				className="mt-4 text-secondary text-[17px] max-w-3xl leading-[30px]"
 			>
-				I&#39;m Bassey Hyonam Victor, a Frontend Engineer with 4+ years
-				of experience building high-performance, scalable web and
-				mobile applications with React, Next.js, React Native, Expo and
-				TypeScript. I turn business requirements into technical
-				blueprints and ship them as fast, accessible, SEO-friendly
-				products — backed by a strong testing culture with Jest and
-				React Testing Library. <br />
-				Beyond writing code, I lead code reviews, mentor and coach
-				developers, and collaborate closely with designers, QA and
-				backend teams. I&#39;m open to frontend engineering roles —
-				remote with global teams, or on-site and hybrid in Lagos,
-				Nigeria.
+				I&#39;m Bassey Hyonam Victor, a frontend engineer with 4+ years
+				of experience who cares as much about why a feature exists as
+				how it is built. I turn PRDs and business requirements into
+				technical plans, help estimate and scope features, and ship
+				complete products for web and mobile with React, Next.js, React
+				Native, Expo and TypeScript.
+				<br />
+				<br />
+				At Sproxil I lead the frontend of a supply-chain traceability
+				platform and also onboard and train clients on site, so the
+				feedback I build from comes straight from the people using the
+				product. I review code, mentor developers, and work closely with
+				design, QA and backend teams. I&#39;m open to frontend and
+				product engineering roles — remote with global teams, or on-site
+				and hybrid in Lagos, Nigeria.
 			</motion.p>
 		</>
 	);
