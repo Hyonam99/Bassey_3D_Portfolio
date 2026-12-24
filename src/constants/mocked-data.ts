@@ -133,7 +133,7 @@ const experiences: ExperienceItem[] = [
 		iconBg: "#E6DEDD",
 		date: "Jan 2025 - Present | Lagos, Nigeria (Hybrid)",
 		points: [
-			"Lead frontend development of the Sproxil Track & Trace platform, a PWA and web solution with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
+			"Lead frontend development of Sproxil Track & Trace: a custom mobile app running in kiosk mode on dedicated factory devices, plus a web portal for administration, with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
 			"Onboard and train clients on site to drive adoption, and bring their first-hand feedback back into the product",
 			"Turn business requirements and PRDs into technical plans; take part in feature estimation and architecture decisions",
 			"Led the frontend of an enterprise survey platform and built its first version, with advanced conditional logic, dynamic question flows, validations and branching rules",
@@ -176,7 +176,7 @@ const projects: Project[] = [
 		name: "Sproxil Track & Trace",
 		role: "Frontend lead",
 		description:
-			"Anti-counterfeit and supply-chain traceability platform, as a PWA and web app, integrated with GS1 standards and NAFDAC services so products can be traced end to end. I lead the frontend and moved it to a typed TypeScript and Redux architecture.",
+			"Anti-counterfeit traceability system: a custom kiosk-mode mobile app on dedicated factory devices, where operators commission serials, pack and ship products, plus a web portal for administration. Integrated with GS1 and NAFDAC so every unit is traceable end to end.",
 		tags: [
 			{
 				name: "React.js",
@@ -191,8 +191,12 @@ const projects: Project[] = [
 				color: "pink-text-gradient",
 			},
 			{
-				name: "PWA",
+				name: "Kiosk mobile app",
 				color: "blue-text-gradient",
+			},
+			{
+				name: "Admin web portal",
+				color: "orange-text-gradient",
 			},
 		],
 		image: trackAndTrace,
