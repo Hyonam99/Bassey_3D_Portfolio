@@ -134,7 +134,7 @@ const experiences: ExperienceItem[] = [
 		date: "Jan 2025 - Present | Lagos, Nigeria (Hybrid)",
 		points: [
 			"Lead frontend development of Sproxil Track & Trace: a custom mobile app running in kiosk mode on dedicated factory devices, plus a web portal for administration, with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
-			"Onboard and train clients on site to drive adoption, and bring their first-hand feedback back into the product",
+			"Visit client factories to train their teams on Track & Trace, map their supply-chain and manufacturing processes, and recommend how to use the scanner toolkit for traceability; bring that first-hand feedback back into the product",
 			"Turn business requirements and PRDs into technical plans; take part in feature estimation and architecture decisions",
 			"Led the frontend of an enterprise survey platform and built its first version, with advanced conditional logic, dynamic question flows, validations and branching rules",
 			"Led the frontend of a call-center portal with integrated third-party calling and custom contact management, powered by survey-generated respondent data",
@@ -174,9 +174,9 @@ const projects: Project[] = [
 	// The owner will send these notes; until then the card stays a summary.
 	{
 		name: "Sproxil Track & Trace",
-		role: "Frontend lead",
+		role: "Frontend lead · on-site client rollout",
 		description:
-			"Anti-counterfeit traceability system: a custom kiosk-mode mobile app on dedicated factory devices, where operators commission serials, pack and ship products, plus a web portal for administration. Integrated with GS1 and NAFDAC so every unit is traceable end to end.",
+			"Anti-counterfeit traceability system: a kiosk-mode mobile app on dedicated factory devices, where operators commission serials, pack and ship products, plus an admin web portal, integrated with GS1 and NAFDAC. I also train client teams at their factories and map their supply chain and production process to recommend how they use the scanner toolkit.",
 		tags: [
 			{
 				name: "React.js",

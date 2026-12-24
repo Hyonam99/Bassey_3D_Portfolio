@@ -24,9 +24,10 @@ const About = () => {
 				<br />
 				<br />
 				At Sproxil I lead the frontend of a supply-chain traceability
-				platform and also onboard and train clients on site, so the
-				feedback I build from comes straight from the people using the
-				product. I review code, mentor developers, and work closely with
+				platform, and I go to clients&#39; factories to train their teams,
+				learn how their supply chain and production lines work, and
+				recommend how to fit our scanner toolkit into them. The feedback
+				I build from comes straight from the people using the product. I review code, mentor developers, and work closely with
 				design, QA and backend teams. I&#39;m open to frontend and
 				product engineering roles — remote with global teams, or on-site
 				and hybrid in Lagos, Nigeria.
