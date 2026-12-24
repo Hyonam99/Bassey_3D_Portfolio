@@ -17,6 +17,7 @@ import {
 	visionwell,
 	aisha,
 	tourMobile,
+	trackAndTrace,
 	malariadata,
 } from "../assets";
 import aiCareerEssentialsCert from "../assets/certificates/ai-career-essentials-certificate.webp";
@@ -135,8 +136,8 @@ const experiences: ExperienceItem[] = [
 			"Lead frontend development of the Sproxil Track & Trace platform, a PWA and web solution with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
 			"Onboard and train clients on site to drive adoption, and bring their first-hand feedback back into the product",
 			"Turn business requirements and PRDs into technical plans; take part in feature estimation and architecture decisions",
-			"Built the first version of an enterprise survey platform with advanced conditional logic, dynamic question flows, validations and branching rules",
-			"Built a call-center portal with integrated third-party calling and custom contact management, powered by survey-generated respondent data",
+			"Led the frontend of an enterprise survey platform and built its first version, with advanced conditional logic, dynamic question flows, validations and branching rules",
+			"Led the frontend of a call-center portal with integrated third-party calling and custom contact management, powered by survey-generated respondent data",
 			"Migrated legacy codebases into maintainable, typed architectures with TypeScript and Redux",
 			"Manage frontend repositories, deployment pipelines and code reviews, mentor developers, and work with QA on edge-case testing of critical user journeys",
 		],
@@ -194,6 +195,9 @@ const projects: Project[] = [
 				color: "blue-text-gradient",
 			},
 		],
+		image: trackAndTrace,
+		imageAlt:
+			"Sproxil Track & Trace sign-in screen beside the factory-device home screen with commission, packing and unpack services",
 		internal: true,
 		company: "Sproxil",
 	},
@@ -238,7 +242,7 @@ const projects: Project[] = [
 	},
 	{
 		name: "Enterprise Survey Platform",
-		role: "Built version one",
+		role: "Frontend lead · built version one",
 		description:
 			"Survey builder for complex research: conditional logic, dynamic question flows, validation and branching rules. Version one runs Sproxil's internal data collection; version two is planned for public launch.",
 		tags: [
@@ -285,7 +289,7 @@ const projects: Project[] = [
 	},
 	{
 		name: "Call Center Portal",
-		role: "Built the portal",
+		role: "Frontend lead",
 		description:
 			"Gives support agents calling and contact management in one place, using respondent data from the survey platform to reach customers and resolve issues.",
 		tags: [
