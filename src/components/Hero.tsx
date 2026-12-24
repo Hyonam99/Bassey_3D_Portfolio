@@ -23,8 +23,9 @@ const Hero = () => {
 						I build supply-chain, health and marketplace products for
 						web and mobile, from GS1 and NAFDAC traceability to a React
 						Native booking app, and I work from the business problem
-						to the shipped product. Based in Lagos, Nigeria, working
-						with teams worldwide.
+						to the shipped product. At Sproxil I lead technical
+						direction across 9 products and manage 5 developers.
+						Based in Lagos, Nigeria, working with teams worldwide.
 					</p>
 
 					<div className="flex flex-wrap justify-start gap-4 items-center">

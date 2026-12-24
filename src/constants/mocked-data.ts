@@ -133,13 +133,14 @@ const experiences: ExperienceItem[] = [
 		iconBg: "#E6DEDD",
 		date: "Jan 2025 - Present | Lagos, Nigeria (Hybrid)",
 		points: [
+			"Lead technical direction across 9 products and manage 5 developers: UI/UX execution, code reviews, deployment pipelines and frontend architecture",
 			"Lead frontend development of Sproxil Track & Trace: a custom React Native app running in kiosk mode on dedicated factory devices, plus a web portal for administration, with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
 			"Visit client factories to train their teams on Track & Trace, map their supply-chain and manufacturing processes, and recommend how to use the scanner toolkit for traceability; bring that first-hand feedback back into the product",
 			"Turn business requirements and PRDs into technical plans; take part in feature estimation and architecture decisions",
 			"Led the frontend of an enterprise survey platform and built its first version, with advanced conditional logic, dynamic question flows, validations and branching rules",
 			"Led the frontend of a call-center portal with integrated third-party calling and custom contact management, powered by survey-generated respondent data",
 			"Migrated legacy codebases into maintainable, typed architectures with TypeScript and Redux",
-			"Manage frontend repositories, deployment pipelines and code reviews, mentor developers, and work with QA on edge-case testing of critical user journeys",
+			"Manage frontend repositories, mentor developers, and work with QA on edge-case testing of critical user journeys",
 		],
 	},
 	{
