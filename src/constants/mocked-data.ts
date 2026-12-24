@@ -133,7 +133,7 @@ const experiences: ExperienceItem[] = [
 		iconBg: "#E6DEDD",
 		date: "Jan 2025 - Present | Lagos, Nigeria (Hybrid)",
 		points: [
-			"Lead frontend development of Sproxil Track & Trace: a custom mobile app running in kiosk mode on dedicated factory devices, plus a web portal for administration, with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
+			"Lead frontend development of Sproxil Track & Trace: a custom React Native app running in kiosk mode on dedicated factory devices, plus a web portal for administration, with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
 			"Visit client factories to train their teams on Track & Trace, map their supply-chain and manufacturing processes, and recommend how to use the scanner toolkit for traceability; bring that first-hand feedback back into the product",
 			"Turn business requirements and PRDs into technical plans; take part in feature estimation and architecture decisions",
 			"Led the frontend of an enterprise survey platform and built its first version, with advanced conditional logic, dynamic question flows, validations and branching rules",
@@ -176,27 +176,23 @@ const projects: Project[] = [
 		name: "Sproxil Track & Trace",
 		role: "Frontend lead · on-site client rollout",
 		description:
-			"Anti-counterfeit traceability system: a kiosk-mode mobile app on dedicated factory devices, where operators commission serials, pack and ship products, plus an admin web portal, integrated with GS1 and NAFDAC. I also train client teams at their factories and map their supply chain and production process to recommend how they use the scanner toolkit.",
+			"Anti-counterfeit traceability system: a kiosk-mode React Native app on dedicated factory devices, where operators commission serials, pack and ship products, plus an admin web portal, integrated with GS1 and NAFDAC. I also train client teams at their factories and map their supply chain and production process to recommend how they use the scanner toolkit.",
 		tags: [
 			{
-				name: "React.js",
+				name: "React Native",
 				color: "orange-text-gradient",
 			},
 			{
-				name: "TypeScript",
+				name: "React.js",
 				color: "green-text-gradient",
 			},
 			{
-				name: "Redux",
+				name: "TypeScript",
 				color: "pink-text-gradient",
 			},
 			{
-				name: "Kiosk mobile app",
+				name: "Redux",
 				color: "blue-text-gradient",
-			},
-			{
-				name: "Admin web portal",
-				color: "orange-text-gradient",
 			},
 		],
 		image: trackAndTrace,
