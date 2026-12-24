@@ -21,13 +21,13 @@ const Tech = () => (
 			{groups.map((group) => (
 				<div key={group}>
 					<h3 className="text-[15px] font-bold text-white">{group}</h3>
-					<ul className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+					<ul className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3 lg:grid-cols-3">
 						{technologies
 							.filter((technology) => technology.group === group)
 							.map((technology) => (
 								<li
 									key={technology.name}
-									className="flex items-center gap-2 text-[15px] text-secondary"
+									className="flex items-center gap-2 whitespace-nowrap text-[15px] text-secondary"
 								>
 									<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#f3f1ff]">
 										<img
