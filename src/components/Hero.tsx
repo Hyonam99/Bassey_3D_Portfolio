@@ -31,7 +31,7 @@ const Hero = () => {
 					<div className="flex flex-wrap justify-start gap-4 items-center">
 						<a
 							href="#projects"
-							className="bg-[#915eff] py-2 px-6 mt-1 w-fit text-white font-bold rounded-lg text-center"
+							className="bg-[#7f4ff0] hover:bg-[#6d3fe0] transition-colors py-2 px-6 mt-1 w-fit text-white font-bold rounded-lg text-center"
 						>
 							See my work
 						</a>
