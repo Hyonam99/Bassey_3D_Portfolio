@@ -29,6 +29,8 @@ export interface Project {
 	description: string;
 	tags: ProjectTag[];
 	image?: string;
+	/** Describes the screenshot; defaults to "<name> screenshot". */
+	imageAlt?: string;
 	source_code_link?: string;
 	live_link?: string;
 	internal?: boolean;

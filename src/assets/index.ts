@@ -20,6 +20,7 @@ import expo from './tech/expo.svg'
 import visionwell from "./visionwell-snippet.webp";
 import carmpus from "./carmpus-snippet.webp";
 import aisha from "./aisha-snippet.webp";
+import tourMobile from "./tour-mobile.webp";
 import malariadata from "./malariadata-snippet.webp";
 
 export {
@@ -43,5 +44,6 @@ export {
 	visionwell,
 	carmpus,
     aisha,
+	tourMobile,
     malariadata
 };

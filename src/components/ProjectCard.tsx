@@ -10,6 +10,7 @@ const ProjectCard = ({
 	description,
 	tags,
 	image,
+	imageAlt,
 	source_code_link,
 	live_link,
 	internal,
@@ -30,7 +31,7 @@ const ProjectCard = ({
 					{image ? (
 						<img
 							src={image}
-							alt={`${name} screenshot`}
+							alt={imageAlt ?? `${name} screenshot`}
 							width={346}
 							height={240}
 							loading="lazy"

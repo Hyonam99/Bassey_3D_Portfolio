@@ -16,6 +16,7 @@ import {
 	carmpus,
 	visionwell,
 	aisha,
+	tourMobile,
 	malariadata,
 } from "../assets";
 import aiCareerEssentialsCert from "../assets/certificates/ai-career-essentials-certificate.webp";
@@ -220,6 +221,9 @@ const projects: Project[] = [
 			},
 		],
 		platform: "iOS & Android",
+		image: tourMobile,
+		imageAlt:
+			"Tour Mobile home screen with stays, rentals, events and Tour with AI, beside booking notifications",
 		live_link: "https://thetourafrica.com/",
 		links: [
 			{
