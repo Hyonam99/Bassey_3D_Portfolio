@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
-import About from "./components/About";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 const BelowFold = lazy(() => import("./components/BelowFold"));
 
@@ -25,19 +25,29 @@ const App = () => {
 	}, [location]);
 
 	return (
-		<div className="relative z-0 bg-primary">
+		<>
 			<a href="#main" className="skip-link">
 				Skip to content
 			</a>
 			<Navbar />
 			<main id="main" tabIndex={-1}>
 				<Hero />
-				<About />
-				<Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
-					<BelowFold />
-				</Suspense>
+				<ErrorBoundary
+					fallback={
+						<p className="mx-auto max-w-page px-6 py-16 text-muted md:px-10">
+							The rest of this page didn&#39;t load.{" "}
+							<a href="/" className="text-link">
+								Reload the page
+							</a>
+						</p>
+					}
+				>
+					<Suspense fallback={<div className="min-h-screen" aria-busy="true" />}>
+						<BelowFold />
+					</Suspense>
+				</ErrorBoundary>
 			</main>
-		</div>
+		</>
 	);
 };
 

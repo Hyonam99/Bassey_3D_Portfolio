@@ -1,22 +1,20 @@
+import { SelectedWork, OtherWork } from "./Work";
 import Experience from "./Experience";
-import Tech from "./Tech";
-import Projects from "./Projects";
+import About from "./About";
 import Certifications from "./Certifications";
-import Contact from "./Contact";
-import { StarsCanvas } from "./canvas";
+import Contact, { Footer } from "./Contact";
 
-// Everything below the first screen, loaded as its own chunk so the hero
-// paints before this code has downloaded.
+// Everything below the hero, loaded as its own chunk so the hero paints
+// before this code has downloaded.
 const BelowFold = () => (
 	<>
+		<SelectedWork />
+		<OtherWork />
 		<Experience />
-		<Tech />
-		<Projects />
+		<About />
 		<Certifications />
-		<div className="relative z-0">
-			<Contact />
-			<StarsCanvas />
-		</div>
+		<Contact />
+		<Footer />
 	</>
 );
 

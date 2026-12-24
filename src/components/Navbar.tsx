@@ -1,93 +1,83 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { styles } from "../styles";
+import { PiList, PiX } from "react-icons/pi";
 import { navLinks } from "../constants/mocked-data";
-import { logo, menu, close } from "../assets";
+
+const RESUME = "/resume/Bassey-Hyonam-Frontend-Resume.pdf";
 
 const Navbar = () => {
-  const [active, setactive] = useState("");
-  const [toggle, setToggle] = useState(false);
+	const [open, setOpen] = useState(false);
+	const close = () => setOpen(false);
 
-  return (
-    <nav
-      className={`${styles.paddingX} w-full flex items-center py-5 sticky top-0 z-20 bg-primary`}
-    >
-      <div className="w-full flex justify-between items-center max-w-7xl mx-auto">
-        <Link
-          to="/"
-          className="flex items-center gap-2"
-          onClick={() => {
-            setactive("");
-            window.scrollTo(0, 0);
-          }}
-        >
-          <img src={logo} alt="" width={48} height={48} className="w-12 h-12 object-contain" />
-          <p className="text-white flex font-bold text-[18px] cursor-pointer">
-            Hyonam Bassey
-          </p>
-        </Link>
+	return (
+		<header className="sticky top-0 z-20 border-b border-rule bg-paper">
+			<nav
+				aria-label="Main"
+				className="mx-auto flex h-16 max-w-page items-center justify-between px-6 md:px-10"
+			>
+				<a
+					href="#top"
+					onClick={close}
+					className="font-serif text-xl font-medium tracking-tight"
+				>
+					Bassey Hyonam
+				</a>
 
-        <ul className="list-none md:flex flex-row hidden gap-7">
-          {navLinks.map((link) => (
-            <li
-              key={link.id}
-              className={`${
-                active === link.title ? "text-white" : "text-secondary"
-              } text-[18px] cursor-pointer font-medium hover:text-white`}
-              onClick={() => {
-                setactive(link.title);
-              }}
-            >
-              <a href={`#${link.id}`}>{link.title}</a>
-            </li>
-          ))}
-        </ul>
+				<ul className="hidden items-center gap-7 text-sm md:flex">
+					{navLinks.map((link) => (
+						<li key={link.id}>
+							<a
+								href={`#${link.id}`}
+								className="text-muted transition-colors hover:text-ink"
+							>
+								{link.title}
+							</a>
+						</li>
+					))}
+					<li>
+						<a href={RESUME} className="text-link">
+							CV
+						</a>
+					</li>
+				</ul>
 
-        <div className="md:hidden flex flex-1 justify-end items-center">
-          <button
-            type="button"
-            aria-label={toggle ? "Close menu" : "Open menu"}
-            aria-expanded={toggle}
-            aria-controls="mobile-menu"
-            className="w-[28px] h-[28px] cursor-pointer"
-            onClick={() => {
-              setToggle((prev) => !prev);
-            }}
-          >
-            <img
-              src={toggle ? close : menu}
-              alt=""
-              className="w-full h-full object-contain"
-            />
-          </button>
+				<button
+					type="button"
+					aria-expanded={open}
+					aria-controls="mobile-menu"
+					onClick={() => setOpen((value) => !value)}
+					className="-mr-2 inline-flex items-center gap-2 p-2 text-sm md:hidden"
+				>
+					{open ? <PiX size={20} aria-hidden="true" /> : <PiList size={20} aria-hidden="true" />}
+					{open ? "Close" : "Menu"}
+				</button>
+			</nav>
 
-          <div
-            id="mobile-menu"
-            className={`${
-              !toggle ? "hidden" : "flex"
-            } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[200px] max-w-[260px] z-10 rounded-xl`}
-          >
-            <ul className="list-none flex justify-end items-start flex-col gap-4">
-              {navLinks.map((link) => (
-                <li
-                  key={link.id}
-                  className={`${
-                    active === link.title ? "text-white" : "text-secondary"
-                  } text-[16px] cursor-pointer font-medium`}
-                  onClick={() => {
-                    setactive(link.title);
-                    setToggle((prev) => !prev);
-                  }}
-                >
-                  <a href={`#${link.id}`}>{link.title}</a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
-    </nav>
-  );
+			<div
+				id="mobile-menu"
+				hidden={!open}
+				className="border-t border-rule bg-paper md:hidden"
+			>
+				<ul className="mx-auto flex max-w-page flex-col px-6 py-4">
+					{navLinks.map((link) => (
+						<li key={link.id}>
+							<a
+								href={`#${link.id}`}
+								onClick={close}
+								className="block py-3 font-serif text-2xl"
+							>
+								{link.title}
+							</a>
+						</li>
+					))}
+					<li>
+						<a href={RESUME} onClick={close} className="block py-3 font-serif text-2xl">
+							CV
+						</a>
+					</li>
+				</ul>
+			</div>
+		</header>
+	);
 };
 
 export default Navbar;

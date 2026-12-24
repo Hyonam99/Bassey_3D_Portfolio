@@ -1,33 +1,27 @@
-import type { CSSProperties } from "react";
-
 export interface NavLink {
 	id: string;
 	title: string;
 }
 
-export interface Technology {
-	name: string;
-	icon: string;
+export interface SkillGroup {
+	title: string;
+	items: string[];
 }
 
 export interface ExperienceItem {
 	title: string;
 	company_name: string;
-	icon: string;
-	iconBg: CSSProperties["background"];
 	date: string;
+	location: string;
 	points: string[];
-}
-
-export interface ProjectTag {
-	name: string;
-	color: string;
 }
 
 export interface Project {
 	name: string;
 	description: string;
-	tags: ProjectTag[];
+	tags: string[];
+	/** Shown in Selected work at the top of the page. */
+	featured?: boolean;
 	image?: string;
 	/** Describes the screenshot; defaults to "<name> screenshot". */
 	imageAlt?: string;
@@ -48,20 +42,6 @@ export interface ProjectLink {
 	href: string;
 }
 
-export interface ProjectCardProps extends Project {
-	index: number;
-}
-
-export interface BallCanvasProps {
-	icon: string;
-	name: string;
-}
-
-export interface WindowSize {
-	innerWidth: number;
-	innerHeight: number;
-}
-
 export interface Certification {
 	title: string;
 	issuer: string;
@@ -70,6 +50,3 @@ export interface Certification {
 	images?: string[];
 }
 
-export type MotionDirection = "left" | "right" | "up" | "down" | "";
-
-export type MotionTransitionType = "spring" | "tween" | "keyframes" | "";
