@@ -16,7 +16,7 @@ const Tech = () => (
 
 		<motion.div
 			variants={fadeIn("up", "spring", 0.1, 0.6)}
-			className="mt-10 grid gap-x-12 gap-y-8 rounded-2xl border border-line bg-tertiary p-6 sm:grid-cols-2 md:p-10"
+			className="mt-10 grid gap-x-12 gap-y-8 rounded-2xl border border-[#2a2550] bg-tertiary p-6 sm:grid-cols-2 md:p-10"
 		>
 			{groups.map((group) => (
 				<div key={group}>
@@ -29,7 +29,7 @@ const Tech = () => (
 									key={technology.name}
 									className="flex items-center gap-2 whitespace-nowrap text-[15px] text-secondary"
 								>
-									<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-line bg-[#f3f1ff]">
+									<span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#f3f1ff]">
 										<img
 											src={technology.icon}
 											alt=""

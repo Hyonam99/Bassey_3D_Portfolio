@@ -31,7 +31,7 @@ const SliderArrows = ({
 				event.stopPropagation();
 				onPrev();
 			}}
-			className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black-100/80 border border-line text-secondary hover:text-white flex justify-center items-center transition-colors"
+			className="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black-100/80 border border-[#2a2550] text-secondary hover:text-white flex justify-center items-center transition-colors"
 		>
 			<HiOutlineChevronLeft size={20} />
 		</button>
@@ -42,7 +42,7 @@ const SliderArrows = ({
 				event.stopPropagation();
 				onNext();
 			}}
-			className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black-100/80 border border-line text-secondary hover:text-white flex justify-center items-center transition-colors"
+			className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black-100/80 border border-[#2a2550] text-secondary hover:text-white flex justify-center items-center transition-colors"
 		>
 			<HiOutlineChevronRight size={20} />
 		</button>
@@ -91,7 +91,7 @@ const CertificatePreviewModal = ({
 			onClick={onClose}
 		>
 			<div
-				className="relative bg-primary border border-line rounded-2xl p-4 w-[92vw] h-[92vh] flex flex-col"
+				className="relative bg-primary border border-[#2a2550] rounded-2xl p-4 w-[92vw] h-[92vh] flex flex-col"
 				onClick={(event) => event.stopPropagation()}
 			>
 				<div className="flex items-center justify-between gap-4 pb-3">
@@ -149,9 +149,9 @@ const CredentialRow = ({
 	return (
 		<motion.div
 			variants={fadeIn("up", "spring", Math.min(index, 3) * 0.1, 0.6)}
-			className={`w-full rounded-lg border border-line bg-black-100 border-l-4 ${
-				expanded ? "border-l-accent" : "border-l-line"
-			} hover:border-l-accent transition-colors`}
+			className={`w-full rounded-lg border border-[#2a2550] bg-black-100 border-l-4 ${
+				expanded ? "border-l-[#915eff]" : "border-l-[#2a2550]"
+			} hover:border-l-[#915eff] transition-colors`}
 		>
 			<div
 				className={`flex items-center gap-4 p-4 ${
@@ -180,7 +180,7 @@ const CredentialRow = ({
 					<h3 className="text-white text-[17px] font-bold leading-snug">
 						{certification.title}
 					</h3>
-					<p className="text-accent text-[13px] tracking-wide m-0">
+					<p className="text-[#915eff] text-[13px] tracking-wide m-0">
 						{certification.issuer}
 						{certification.note ? ` · ${certification.note}` : ""}
 					</p>
@@ -194,7 +194,7 @@ const CredentialRow = ({
 				</div>
 
 				{expandable && (
-					<span className="shrink-0 inline-flex items-center gap-1 text-[11px] text-secondary border border-line px-2 py-1 rounded">
+					<span className="shrink-0 inline-flex items-center gap-1 text-[11px] text-secondary border border-[#2a2550] px-2 py-1 rounded">
 						<PiImagesLight size={14} />
 						{images.length}
 					</span>
@@ -203,7 +203,7 @@ const CredentialRow = ({
 				<span
 					className={`shrink-0 text-[11px] uppercase tracking-widest px-3 py-1 rounded border ${
 						certification.status === "Certified"
-							? "text-mint border-mint"
+							? "text-[#00cea8] border-[#00cea8]"
 							: "text-secondary border-secondary"
 					}`}
 				>
@@ -221,7 +221,7 @@ const CredentialRow = ({
 						className="overflow-hidden"
 					>
 						<div className="px-4 pb-4 flex flex-col gap-3">
-							<div className="relative border border-line rounded-md p-3 bg-primary">
+							<div className="relative border border-[#2a2550] rounded-md p-3 bg-primary">
 								<img
 									src={images[imageIndex]}
 									alt={`${certification.title} certificate ${
@@ -235,7 +235,7 @@ const CredentialRow = ({
 											onPrev={prev}
 											onNext={next}
 										/>
-										<span className="absolute bottom-5 right-5 text-[11px] text-white bg-black-100/80 border border-line px-2 py-1 rounded">
+										<span className="absolute bottom-5 right-5 text-[11px] text-white bg-black-100/80 border border-[#2a2550] px-2 py-1 rounded">
 											{imageIndex + 1} / {images.length}
 										</span>
 									</>
@@ -249,7 +249,7 @@ const CredentialRow = ({
 										/\s+/g,
 										"-"
 									)}-certificate-${imageIndex + 1}`}
-									className="inline-flex items-center gap-2 bg-tertiary text-white text-[13px] font-bold py-2 px-5 rounded-lg hover:bg-line transition-colors"
+									className="inline-flex items-center gap-2 bg-tertiary text-white text-[13px] font-bold py-2 px-5 rounded-lg hover:bg-[#2a2550] transition-colors"
 								>
 									<HiOutlineDownload size={17} />
 									Download
@@ -257,7 +257,7 @@ const CredentialRow = ({
 								<button
 									type="button"
 									onClick={() => setPreviewOpen(true)}
-									className="hidden md:inline-flex items-center gap-2 bg-tertiary text-white text-[13px] font-bold py-2 px-5 rounded-lg hover:bg-line transition-colors"
+									className="hidden md:inline-flex items-center gap-2 bg-tertiary text-white text-[13px] font-bold py-2 px-5 rounded-lg hover:bg-[#2a2550] transition-colors"
 								>
 									<CgArrowsExpandRight size={16} />
 									Full screen

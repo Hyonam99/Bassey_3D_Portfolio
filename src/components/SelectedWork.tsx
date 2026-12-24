@@ -42,7 +42,7 @@ const ProjectLinks = ({ project }: { project: Project }) => {
 
 const CaseText = ({ project, number }: { project: Project; number: number }) => (
 	<div>
-		<p className="text-[18px] font-bold text-accent" aria-hidden="true">
+		<p className="text-[18px] font-bold text-[#915eff]" aria-hidden="true">
 			{String(number).padStart(2, "0")}
 		</p>
 		<h3 className="mt-1 text-[28px] font-bold leading-tight text-white md:text-[34px]">
@@ -51,7 +51,7 @@ const CaseText = ({ project, number }: { project: Project; number: number }) => 
 		{project.role && (
 			<p className="mt-2 text-[14px] text-secondary">{project.role}</p>
 		)}
-		<p className="mt-4 max-w-[60ch] text-[16px] leading-[28px] text-soft">
+		<p className="mt-4 max-w-[60ch] text-[16px] leading-[28px] text-[#dfd9ff]">
 			{project.description}
 		</p>
 		<p className="mt-4 text-[14px] text-secondary">
@@ -70,7 +70,7 @@ const Shot = ({ project }: { project: Project }) =>
 			height={500}
 			loading="lazy"
 			decoding="async"
-			className="w-full rounded-2xl border border-line object-cover"
+			className="w-full rounded-2xl border border-[#2a2550] object-cover"
 		/>
 	) : null;
 
@@ -104,7 +104,7 @@ const SelectedWork = () => {
 						className={
 							project.image
 								? "grid items-start gap-8 md:grid-cols-12 md:gap-12"
-								: "rounded-2xl border border-line bg-tertiary p-6 md:p-10"
+								: "rounded-2xl border border-[#2a2550] bg-tertiary p-6 md:p-10"
 						}
 					>
 						{project.image ? (

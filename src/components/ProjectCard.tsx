@@ -39,7 +39,7 @@ const ProjectCard = ({
 							className="w-full h-full object-cover rounded-2xl object-center"
 						/>
 					) : (
-						<div className="w-full h-full rounded-2xl bg-primary border border-line flex flex-col justify-center items-center gap-3">
+						<div className="w-full h-full rounded-2xl bg-primary border border-[#2a2550] flex flex-col justify-center items-center gap-3">
 							<TileIcon size={44} className="text-secondary" aria-hidden="true" />
 							<p className="text-secondary text-[12px] uppercase tracking-widest m-0">
 								{tileLabel}
@@ -48,7 +48,7 @@ const ProjectCard = ({
 					)}
 					<div className="absolute inset-0 flex flex-col justify-start items-end mt-3 mr-3 card-img_hover gap-1">
 						{internal ? (
-							<span className="text-[10px] uppercase tracking-widest px-2 py-1 rounded border text-mint border-mint bg-primary">
+							<span className="text-[10px] uppercase tracking-widest px-2 py-1 rounded border text-[#00cea8] border-[#00cea8] bg-primary">
 								Proprietary
 							</span>
 						) : (
@@ -98,7 +98,7 @@ const ProjectCard = ({
 						</h3>
 					)}
 					{role && (
-						<p className="text-accent text-[13px] font-bold uppercase tracking-wider mt-1 m-0">
+						<p className="text-[#915eff] text-[13px] font-bold uppercase tracking-wider mt-1 m-0">
 							{role}
 						</p>
 					)}

@@ -33,10 +33,7 @@ const App = () => {
 			<Navbar />
 			<main id="main" tabIndex={-1}>
 				<Hero />
-				<div aria-hidden="true" className="band-seam band-seam--to-light" />
-				<div className="theme-light bg-primary">
-					<About />
-				</div>
+				<About />
 				<ErrorBoundary
 					fallback={
 						<p className="mx-auto max-w-7xl px-6 py-16 text-secondary sm:px-16">
