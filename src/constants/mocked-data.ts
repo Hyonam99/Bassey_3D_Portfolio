@@ -226,7 +226,10 @@ const projects: Project[] = [
 				label: "App Store",
 				href: "https://apps.apple.com/ng/app/tour-mobile/id6768933580",
 			},
-			{ label: "Website (Play Store link)", href: "https://thetourafrica.com/" },
+			{
+				label: "Google Play",
+				href: "https://play.google.com/store/apps/details?id=com.tourafrica.tour",
+			},
 		],
 	},
 	{
