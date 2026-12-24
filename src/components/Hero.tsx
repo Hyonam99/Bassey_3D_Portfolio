@@ -1,71 +1,111 @@
+import type { ReactNode } from "react";
+import { BsArrowDown, BsArrowUpRight } from "react-icons/bs";
 import { styles } from "../styles";
 
-const Hero = () => {
-	return (
-		<section className="w-full mx-auto">
-			<div
-				className={`${styles.paddingX} max-w-7xl mx-auto flex flex-row items-start gap-5`}
-			>
-				<div className="flex flex-col justify-center items-center mt-5">
-					<div className="w-5 h-5 rounded-full bg-[#915eff]" />
-					<div className="w-1 sm:h-60 h-30 violet-gradient" />
-				</div>
+const RESUME = "/resume/Bassey-Hyonam-Frontend-Resume.pdf";
 
-				<div>
-					<h1 className={`${styles.heroHeadText} text-white`}>
-						Hi, I&#39;m{" "}
-						<span className="text-[#915eff]">Hyonam</span>
-					</h1>
-					<p className="mb-2 text-white text-[20px] sm:text-[24px] font-bold max-w-3xl">
-						Product &amp; business-minded frontend engineer.
-					</p>
-					<p className="mb-5 text-secondary text-[17px] max-w-3xl leading-[28px]">
-						I build supply-chain, health and marketplace products for
-						web and mobile, from GS1 and NAFDAC traceability to a React
-						Native booking app, and I work from the business problem
-						to the shipped product. At Sproxil I lead technical
-						direction across 9 products and manage 5 developers.
-						Based in Lagos, Nigeria, working with teams worldwide.
-					</p>
+// The band of violet bars along the bottom of the hero: the labelled bars are
+// the hero's links, the plain circles and square are decoration.
+const Bar = ({
+	href,
+	children,
+	icon,
+	shape = "pill",
+	className = "",
+	external = false,
+}: {
+	href: string;
+	children: ReactNode;
+	icon: ReactNode;
+	shape?: "pill" | "rect";
+	className?: string;
+	external?: boolean;
+}) => (
+	<a
+		href={href}
+		{...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+		className={`hero-bar group flex h-12 items-center justify-between gap-3 bg-[#915eff] px-5 font-mono text-[13px] font-bold uppercase tracking-[0.06em] text-[#050816] transition-colors hover:bg-[#ab85ff] sm:h-14 sm:text-[14px] ${
+			shape === "pill" ? "rounded-l-md rounded-r-full" : "rounded-md"
+		} ${className}`}
+	>
+		{children}
+		<span className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">
+			{icon}
+		</span>
+	</a>
+);
 
-					<div className="flex flex-wrap justify-start gap-4 items-center">
-						<a
-							href="#projects"
-							className="bg-[#7f4ff0] hover:bg-[#6d3fe0] transition-colors py-2 px-6 mt-1 w-fit text-white font-bold rounded-lg text-center"
-						>
-							See my work
-						</a>
-						<a
-							href="/resume/Bassey-Hyonam-Frontend-Resume.pdf"
-							target="_blank"
-							rel="noreferrer"
-							className="bg-[#1d1836] py-2 px-6 mt-1 w-fit
-            text-white font-bold rounded-lg text-center"
-							download
-						>
-							Download resume
-						</a>
-						<a
-							href="https://www.linkedin.com/in/hyonam-bassey-482191207"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="mt-1 text-white underline"
-						>
-							LinkedIn
-						</a>
-						<a
-							href="https://github.com/Hyonam99"
-							target="_blank"
-							rel="noopener noreferrer"
-							className="mt-1 text-white underline"
-						>
-							GitHub
-						</a>
-					</div>
-				</div>
+const Dot = ({ className = "" }: { className?: string }) => (
+	<span aria-hidden="true" className={`hidden h-14 w-14 bg-[#915eff] sm:block ${className}`} />
+);
+
+const Hero = () => (
+	<section
+		aria-labelledby="hero-heading"
+		className="relative isolate flex min-h-[calc(100dvh-88px)] flex-col overflow-hidden"
+	>
+		<div aria-hidden="true" className="hero-smoke pointer-events-none absolute inset-0 -z-10" />
+
+		<div className={`${styles.paddingX} mx-auto flex w-full max-w-7xl flex-1 flex-col pt-10 pb-8 sm:pb-12`}>
+			<div className="mt-auto grid gap-5 font-mono text-[13px] uppercase leading-[1.6] tracking-[0.04em] text-white sm:grid-cols-2 sm:text-[14px]">
+				<p className="max-w-[32ch] font-mono">
+					Leading technical direction across 9 products and 5 developers
+					at Sproxil.
+				</p>
+				<p className="max-w-[32ch] font-mono sm:justify-self-end sm:text-right">
+					Lagos, Nigeria. Building with teams worldwide.
+				</p>
 			</div>
-		</section>
-	);
-};
+
+			<div className="mt-10 md:mt-16">
+				<h1
+					id="hero-heading"
+					className="text-[54px] font-black leading-[0.95] tracking-[-0.02em] text-white xs:text-[68px] sm:text-[96px] lg:text-[128px]"
+				>
+					Hi, I&#39;m <span className="text-[#915eff]">Hyonam</span>
+				</h1>
+				<p className="mt-4 max-w-3xl text-[20px] font-bold text-[#dfd9ff] sm:text-[28px]">
+					Product &amp; business-minded frontend engineer.
+				</p>
+			</div>
+
+			<nav aria-label="Quick links" className="mt-10 grid grid-cols-2 gap-3 sm:mt-14 sm:grid-cols-12 sm:gap-4">
+				<Bar href="#projects" icon={<BsArrowDown size={18} />} className="col-span-2 sm:col-span-6">
+					See my work
+				</Bar>
+				<div className="hidden items-center sm:col-span-3 sm:flex">
+					<Dot className="rounded-full" />
+				</div>
+				<Bar href={RESUME} icon={<BsArrowDown size={18} />} className="col-span-2 sm:col-span-3">
+					Download CV
+				</Bar>
+
+				<Bar
+					href="https://www.linkedin.com/in/hyonam-bassey-482191207"
+					external
+					icon={<BsArrowUpRight size={16} />}
+					className="sm:col-span-6"
+				>
+					LinkedIn
+				</Bar>
+				<Bar
+					href="https://github.com/Hyonam99"
+					external
+					shape="rect"
+					icon={<BsArrowUpRight size={16} />}
+					className="sm:col-span-4"
+				>
+					GitHub
+				</Bar>
+				<div className="hidden items-center sm:col-span-1 sm:flex">
+					<Dot className="rounded-md" />
+				</div>
+				<div className="hidden items-center justify-end sm:col-span-1 sm:flex">
+					<Dot className="rounded-full" />
+				</div>
+			</nav>
+		</div>
+	</section>
+);
 
 export default Hero;
