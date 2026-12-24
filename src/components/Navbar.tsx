@@ -21,7 +21,7 @@ const Navbar = () => {
             window.scrollTo(0, 0);
           }}
         >
-          <img src={logo} alt="logo" className="w-12 h-12 object-contain" />
+          <img src={logo} alt="" width={48} height={48} className="w-12 h-12 object-contain" />
           <p className="text-white flex font-bold text-[18px] cursor-pointer">
             Hyonam Bassey
           </p>
@@ -44,16 +44,25 @@ const Navbar = () => {
         </ul>
 
         <div className="md:hidden flex flex-1 justify-end items-center">
-          <img
-            src={toggle ? close : menu}
-            alt="menu"
-            className="w-[28px] h-[28px] object-contain cursor-pointer"
+          <button
+            type="button"
+            aria-label={toggle ? "Close menu" : "Open menu"}
+            aria-expanded={toggle}
+            aria-controls="mobile-menu"
+            className="w-[28px] h-[28px] cursor-pointer"
             onClick={() => {
               setToggle((prev) => !prev);
             }}
-          />
+          >
+            <img
+              src={toggle ? close : menu}
+              alt=""
+              className="w-full h-full object-contain"
+            />
+          </button>
 
           <div
+            id="mobile-menu"
             className={`${
               !toggle ? "hidden" : "flex"
             } p-6 black-gradient absolute top-20 right-0 mx-4 my-2 min-w-[200px] max-w-[260px] z-10 rounded-xl`}
@@ -64,7 +73,7 @@ const Navbar = () => {
                   key={link.id}
                   className={`${
                     active === link.title ? "text-white" : "text-secondary"
-                  } text-[16px] cursor-pointer font-medium font-poppins`}
+                  } text-[16px] cursor-pointer font-medium`}
                   onClick={() => {
                     setactive(link.title);
                     setToggle((prev) => !prev);

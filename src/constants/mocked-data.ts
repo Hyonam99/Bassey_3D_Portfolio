@@ -1,7 +1,4 @@
 import {
-	mobile,
-	creator,
-	web,
 	javascript,
 	typescript,
 	docker,
@@ -16,27 +13,26 @@ import {
 	jest,
 	chakra,
 	expo,
-	fxfactor,
 	carmpus,
 	visionwell,
-	// revamp,
 	aisha,
+	tourMobile,
+	trackAndTrace,
 	malariadata,
 } from "../assets";
-import aiCareerEssentialsCert from "../assets/certificates/ai-career-essentials-certificate.png";
-import reactNativeCert from "../assets/certificates/react-native-certificate-udemy.jpg";
-import softSkillsCert from "../assets/certificates/hyonam_bassey_softskill_certificate.png";
-import hiitWebDesignCert from "../assets/certificates/HIIT-web-design-certificate.jpeg";
-import wtmGdgCoachCert from "../assets/certificates/WTM-GDG-coach-certificate-Hyonam-Bassey.jpg";
-import wtmGdgMenteeFeedbackCert from "../assets/certificates/WTM-GDG-mentee-feedback-certificate.jpg";
-import tiidelabCoachCert from "../assets/certificates/tiidelab-coach-certificate.jpeg";
-import tiidelabFrontendCert from "../assets/certificates/tiidelab-frontend-developer-certificate.png";
-import tiidelabVolunteerCert from "../assets/certificates/tiidelab-volunteer-certificate.png";
-import sproxilHackathonCert from "../assets/certificates/sproxil-hackathon-certificate.png";
-import stuternHackathonCert from "../assets/certificates/stutern-hackathon-certificate-Bassey-Hyonam-VictoR.png";
+import aiCareerEssentialsCert from "../assets/certificates/ai-career-essentials-certificate.webp";
+import reactNativeCert from "../assets/certificates/react-native-certificate-udemy.webp";
+import softSkillsCert from "../assets/certificates/hyonam_bassey_softskill_certificate.webp";
+import hiitWebDesignCert from "../assets/certificates/HIIT-web-design-certificate.webp";
+import wtmGdgCoachCert from "../assets/certificates/WTM-GDG-coach-certificate-Hyonam-Bassey.webp";
+import wtmGdgMenteeFeedbackCert from "../assets/certificates/WTM-GDG-mentee-feedback-certificate.webp";
+import tiidelabCoachCert from "../assets/certificates/tiidelab-coach-certificate.webp";
+import tiidelabFrontendCert from "../assets/certificates/tiidelab-frontend-developer-certificate.webp";
+import tiidelabVolunteerCert from "../assets/certificates/tiidelab-volunteer-certificate.webp";
+import sproxilHackathonCert from "../assets/certificates/sproxil-hackathon-certificate.webp";
+import stuternHackathonCert from "../assets/certificates/stutern-hackathon-certificate-Bassey-Hyonam-VictoR.webp";
 import type {
 	NavLink,
-	Service,
 	Technology,
 	ExperienceItem,
 	Project,
@@ -63,21 +59,6 @@ export const navLinks: NavLink[] = [
 	{
 		id: "contact",
 		title: "Contact",
-	},
-];
-
-const services: Service[] = [
-	{
-		title: "Web App Developer",
-		icon: web,
-	},
-	{
-		title: "Web Site Developer",
-		icon: mobile,
-	},
-	{
-		title: "Software developer",
-		icon: creator,
 	},
 ];
 
@@ -152,12 +133,14 @@ const experiences: ExperienceItem[] = [
 		iconBg: "#E6DEDD",
 		date: "Jan 2025 - Present | Lagos, Nigeria (Hybrid)",
 		points: [
-			"Leading frontend development of the Sproxil Track & Trace platform — a PWA and web solution with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
-			"Migrated legacy codebases into maintainable, typed architectures with TypeScript and Redux, reducing production bugs by 45%",
-			"Built the first version of an enterprise survey platform with advanced conditional logic, dynamic question flows, validations and branching rules",
-			"Built a call-center portal with integrated third-party calling and custom contact management, powered by survey-generated respondent data",
-			"Manage frontend repositories, deployment pipelines and code reviews while mentoring developers on the team",
-			"Collaborated with QA engineers on rigorous edge-case testing, achieving 98.9% stability across critical user journeys",
+			"Lead technical direction across 9 products and manage 5 developers: UI/UX execution, code reviews, deployment pipelines and frontend architecture",
+			"Lead frontend development of Sproxil Track & Trace: a custom React Native app running in kiosk mode on dedicated factory devices, plus a web portal for administration, with GS1 and NAFDAC integrations for end-to-end supply-chain traceability",
+			"Visit client factories to train their teams on Track & Trace, map their supply-chain and manufacturing processes, and recommend how to use the scanner toolkit for traceability; bring that first-hand feedback back into the product",
+			"Turn business requirements and PRDs into technical plans; take part in feature estimation and architecture decisions",
+			"Led the frontend of an enterprise survey platform and built its first version, with advanced conditional logic, dynamic question flows, validations and branching rules",
+			"Led the frontend of a call-center portal with integrated third-party calling and custom contact management, powered by survey-generated respondent data",
+			"Migrated legacy codebases into maintainable, typed architectures with TypeScript and Redux",
+			"Manage frontend repositories, mentor developers, and work with QA on edge-case testing of critical user journeys",
 		],
 	},
 	{
@@ -167,8 +150,8 @@ const experiences: ExperienceItem[] = [
 		iconBg: "#E6DEDD",
 		date: "Apr 2023 - Dec 2024 | Germany (Remote)",
 		points: [
-			"Engineered Carmpus (carmpus.io), a performant, SEO-optimized learning management system, from the ground up with Next.js server-side rendering for thousands of concurrent students",
-			"Established a culture of testing with Jest and React Testing Library — every unit maintained at least 75% coverage, significantly reducing post-release hotfixes",
+			"Engineered Carmpus (carmpus.io), a performant, SEO-optimized learning management system, from the ground up with Next.js server-side rendering",
+			"Introduced unit testing with Jest and React Testing Library",
 			"Designed complex Redux state management patterns synchronizing user dashboards, course progress trackers and real-time notifications",
 			"Integrated third-party APIs (Stripe, Paystack, Twilio) with backend developers for secure fintech and e-commerce data handling",
 		],
@@ -181,24 +164,116 @@ const experiences: ExperienceItem[] = [
 		date: "Apr 2022 - Dec 2022 | Lagos, Nigeria (Hybrid)",
 		points: [
 			"Designed and developed a crowdfunding platform in an intensive Agile environment, building intuitive donation flows and transparent campaign tracking with React.js",
-			"Ensured 100% responsiveness across mobile, tablet and desktop, adhering to WCAG standards for color contrast and screen-reader compatibility",
+			"Built responsive layouts for mobile, tablet and desktop, with attention to colour contrast and screen-reader support",
 			"Engaged in data-driven user research and sprint planning, contributing to user personas that shaped core product features",
 		],
 	},
 ];
 
 const projects: Project[] = [
+	// TODO(owner): Track & Trace case study (problem, hardest decision, result).
+	// The owner will send these notes; until then the card stays a summary.
 	{
-		name: "Aisha",
+		name: "Sproxil Track & Trace",
+		role: "Frontend lead · on-site client rollout",
 		description:
-			"AI health assistant accessible directly via WhatsApp, giving users first-hand health guidance around the clock — no app download required",
+			"Anti-counterfeit traceability system: a kiosk-mode React Native app on dedicated factory devices, where operators commission serials, pack and ship products, plus an admin web portal, integrated with GS1 and NAFDAC. I also train client teams at their factories and map their supply chain and production process to recommend how they use the scanner toolkit.",
+		tags: [
+			{
+				name: "React Native",
+				color: "orange-text-gradient",
+			},
+			{
+				name: "React.js",
+				color: "green-text-gradient",
+			},
+			{
+				name: "TypeScript",
+				color: "pink-text-gradient",
+			},
+			{
+				name: "Redux",
+				color: "blue-text-gradient",
+			},
+		],
+		image: trackAndTrace,
+		imageAlt:
+			"Sproxil Track & Trace sign-in screen beside the factory-device home screen with commission, packing and unpack services",
+		internal: true,
+		company: "Sproxil",
+	},
+	{
+		name: "Tour Mobile",
+		role: "Built the entire customer app",
+		description:
+			"Consumer app for Tour, a Lagos marketplace for events, stays, places and car rentals. I built the whole React Native app for end users: onboarding, discovery, booking, payments, experiences and in-app ads. Live on the App Store and Google Play.",
+		tags: [
+			{
+				name: "React Native",
+				color: "orange-text-gradient",
+			},
+			{
+				name: "iOS",
+				color: "green-text-gradient",
+			},
+			{
+				name: "Android",
+				color: "pink-text-gradient",
+			},
+			{
+				name: "Payments",
+				color: "blue-text-gradient",
+			},
+		],
+		platform: "iOS & Android",
+		image: tourMobile,
+		imageAlt:
+			"Tour Mobile home screen with stays, rentals, events and Tour with AI, beside booking notifications",
+		live_link: "https://thetourafrica.com/",
+		links: [
+			{
+				label: "App Store",
+				href: "https://apps.apple.com/ng/app/tour-mobile/id6768933580",
+			},
+			{
+				label: "Google Play",
+				href: "https://play.google.com/store/apps/details?id=com.tourafrica.tour",
+			},
+		],
+	},
+	{
+		name: "Enterprise Survey Platform",
+		role: "Frontend lead · built version one",
+		description:
+			"Survey builder for complex research: conditional logic, dynamic question flows, validation and branching rules. Version one runs Sproxil's internal data collection; version two is planned for public launch.",
 		tags: [
 			{
 				name: "React.js",
 				color: "orange-text-gradient",
 			},
 			{
-				name: "Typescript",
+				name: "TypeScript",
+				color: "green-text-gradient",
+			},
+			{
+				name: "Redux",
+				color: "pink-text-gradient",
+			},
+		],
+		internal: true,
+		company: "Sproxil",
+	},
+	{
+		name: "Aisha",
+		description:
+			"AI health assistant on WhatsApp, giving people round-the-clock health guidance without downloading an app.",
+		tags: [
+			{
+				name: "React.js",
+				color: "orange-text-gradient",
+			},
+			{
+				name: "TypeScript",
 				color: "green-text-gradient",
 			},
 			{
@@ -206,34 +281,30 @@ const projects: Project[] = [
 				color: "pink-text-gradient",
 			},
 			{
-				name: "Framer-motion",
+				name: "Framer Motion",
 				color: "blue-text-gradient",
 			},
 		],
 		image: aisha,
-		source_code_link: "https://github.com/Hyonam99",
 		live_link: "https://aisha.ng/",
 	},
 	{
-		name: "Sproxil Track & Trace",
+		name: "Call Center Portal",
+		role: "Frontend lead",
 		description:
-			"Anti-counterfeit track & trace platform (PWA + web) with GS1 and NAFDAC integrations for end-to-end supply-chain traceability. Led the frontend; migrating to a typed architecture cut production bugs by 45%",
+			"Gives support agents calling and contact management in one place, using respondent data from the survey platform to reach customers and resolve issues.",
 		tags: [
 			{
 				name: "React.js",
 				color: "orange-text-gradient",
 			},
 			{
-				name: "Typescript",
+				name: "TypeScript",
 				color: "green-text-gradient",
 			},
 			{
-				name: "Redux",
+				name: "REST APIs",
 				color: "pink-text-gradient",
-			},
-			{
-				name: "PWA",
-				color: "blue-text-gradient",
 			},
 		],
 		internal: true,
@@ -241,15 +312,16 @@ const projects: Project[] = [
 	},
 	{
 		name: "Carmpus",
+		role: "Built from the ground up",
 		description:
-			"SEO-optimized learning hub engineered from the ground up with Next.js SSR, combining Computer Based Testing (CBT) and LMS features for thousands of concurrent students",
+			"Learning hub combining computer-based testing (CBT) and LMS features, built with Next.js server-side rendering for speed and search visibility.",
 		tags: [
 			{
 				name: "Next.js",
 				color: "orange-text-gradient",
 			},
 			{
-				name: "Typescript",
+				name: "TypeScript",
 				color: "green-text-gradient",
 			},
 			{
@@ -257,170 +329,75 @@ const projects: Project[] = [
 				color: "pink-text-gradient",
 			},
 			{
-				name: "Evergreen-UI",
+				name: "Evergreen UI",
 				color: "blue-text-gradient",
 			},
 		],
 		image: carmpus,
-		source_code_link: "https://github.com/Hyonam99",
 		live_link: "https://carmpus.io/",
 	},
+	// TODO(owner): add your role on Malaria Data.
 	{
-		name: "Enterprise Survey Platform",
+		name: "Malaria Data",
 		description:
-			"Survey builder with advanced conditional logic, dynamic question flows, validations and branching rules — built from version one, powering internal data collection ahead of a public v2 launch",
+			"Sproxil's public malaria data site, giving health workers, researchers and the public access to published Power BI dashboards.",
 		tags: [
 			{
-				name: "React.js",
+				name: "Next.js",
 				color: "orange-text-gradient",
 			},
 			{
-				name: "Typescript",
+				name: "React Query",
 				color: "green-text-gradient",
 			},
 			{
-				name: "Redux",
+				name: "TypeScript",
 				color: "pink-text-gradient",
 			},
+			{
+				name: "Tailwind",
+				color: "blue-text-gradient",
+			},
 		],
-		internal: true,
+		image: malariadata,
+		live_link: "https://www.malariadata.net/",
 		company: "Sproxil",
 	},
 	{
 		name: "Visionwell",
 		description:
-			"E-commerce storefront for contact lenses with real-time inventory and secure payments — a streamlined one-go purchase journey that boosted business conversion rates by 20%",
-		tags: [
-			{
-				name: "NextJs",
-				color: "orange-text-gradient",
-			},
-			{
-				name: "Typescript",
-				color: "green-text-gradient",
-			},
-			{
-				name: "Tailwind",
-				color: "pink-text-gradient",
-			},
-			{
-				name: "Chakra-UI",
-				color: "blue-text-gradient",
-			},
-		],
-		image: visionwell,
-		source_code_link: "https://github.com/Hyonam99",
-		live_link: "https://oscwell-commerce.vercel.app/",
-	},
-	{
-		name: "Call Center Portal",
-		description:
-			"Call-center portal with integrated third-party calling and custom contact management, leveraging survey-generated respondent data to handle customer reach and support issues",
+			"Online store for a contact-lens business, with real-time inventory and secure payments, designed around a short, one-step purchase journey.",
 		tags: [
 			{
 				name: "React.js",
 				color: "orange-text-gradient",
 			},
 			{
-				name: "Typescript",
-				color: "green-text-gradient",
-			},
-			{
-				name: "RESTful APIs",
-				color: "blue-text-gradient",
-			},
-		],
-		internal: true,
-		company: "Sproxil",
-	},
-
-	// {
-	// 	name: "Revamp",
-	// 	description:
-	// 		"Online resume and portfolio builder with ATS scanning and optimizing features",
-	// 	tags: [
-	// 		{
-	// 			name: "React.js",
-	// 			color: "blue-text-gradient",
-	// 		},
-	// 		{
-	// 			name: "React Query",
-	// 			color: "orange-text-gradient",
-	// 		},
-	// 		{
-	// 			name: "Typescript",
-	// 			color: "green-text-gradient",
-	// 		},
-	// 		{
-	// 			name: "Tailwind",
-	// 			color: "pink-text-gradient",
-	// 		},
-	// 	],
-	// 	image: revamp,
-	// 	source_code_link: "https://github.com/Hyonam99",
-	// 	live_link: "http://revamp.cv/",
-	// },
-	{
-		name: "Malaria Data",
-		description:
-			"Online malaria data platform enabling health workers and researchers to collect, analyze and visualize malaria data — supporting data-driven public health decisions",
-		tags: [
-			{
-				name: "Next.js",
-				color: "blue-text-gradient",
-			},
-			{
-				name: "React Query",
-				color: "orange-text-gradient",
-			},
-			{
-				name: "Typescript",
+				name: "TypeScript",
 				color: "green-text-gradient",
 			},
 			{
 				name: "Tailwind",
 				color: "pink-text-gradient",
 			},
-		],
-		image: malariadata,
-		source_code_link: "https://github.com/Hyonam99",
-		live_link: "https://www.malariadata.net/",
-	},
-	{
-		name: "Fx-Factor",
-		description:
-			"Forex community platform with TradingView live chart integrations and secure course enrollment — zero-latency market data serving 1,000+ active traders",
-		tags: [
 			{
-				name: "React",
-				color: "blue-text-gradient",
-			},
-			{
-				name: "Typescript",
-				color: "green-text-gradient",
-			},
-			{
-				name: "SCSS",
-				color: "pink-text-gradient",
-			},
-			{
-				name: "Material-UI",
+				name: "Firebase",
 				color: "blue-text-gradient",
 			},
 		],
-		image: fxfactor,
-		source_code_link: "https://github.com/Hyonam99",
-		live_link: "https://www.thefxfactor.com/",
+		image: visionwell,
+		source_code_link: "https://github.com/Hyonam99/oscwell-commerce",
+		live_link: "https://oscwell-commerce.vercel.app/",
 	},
 ];
 
 const certifications: Certification[] = [
 	{
 		title: "Frontend Engineering",
-		issuer: "HIIT",
-		note: "Awarded with Distinction",
+		issuer: "HiiT · TIIDELab · Udemy",
+		note: "Web Design (Distinction) · Junior Frontend Developer · React Native",
 		status: "Certified",
-		images: [tiidelabFrontendCert, reactNativeCert, hiitWebDesignCert],
+		images: [hiitWebDesignCert, tiidelabFrontendCert, reactNativeCert],
 	},
 	{
 		title: "Backend Engineering",
@@ -457,4 +434,4 @@ const certifications: Certification[] = [
 	},
 ];
 
-export { services, technologies, experiences, projects, certifications };
+export { technologies, experiences, projects, certifications };

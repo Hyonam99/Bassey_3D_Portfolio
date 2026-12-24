@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { KeyboardEvent as ReactKeyboardEvent } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import LayoutWrapper from "../Layout/LayoutWrapper";
@@ -147,7 +148,7 @@ const CredentialRow = ({
 
 	return (
 		<motion.div
-			variants={fadeIn("up", "spring", 0.2 * index, 0.75)}
+			variants={fadeIn("up", "spring", Math.min(index, 3) * 0.1, 0.6)}
 			className={`w-full rounded-lg border border-[#2a2550] bg-black-100 border-l-4 ${
 				expanded ? "border-l-[#915eff]" : "border-l-[#2a2550]"
 			} hover:border-l-[#915eff] transition-colors`}
@@ -159,6 +160,17 @@ const CredentialRow = ({
 				onClick={() => {
 					if (expandable) setExpanded((prevState) => !prevState);
 				}}
+				{...(expandable && {
+					role: "button",
+					tabIndex: 0,
+					"aria-expanded": expanded,
+					onKeyDown: (event: ReactKeyboardEvent<HTMLDivElement>) => {
+						if (event.key === "Enter" || event.key === " ") {
+							event.preventDefault();
+							setExpanded((prevState) => !prevState);
+						}
+					},
+				})}
 			>
 				<div className="w-12 h-12 shrink-0 rounded-md bg-tertiary flex justify-center items-center">
 					<PiCertificateLight size={26} className="text-secondary" />
@@ -215,7 +227,7 @@ const CredentialRow = ({
 									alt={`${certification.title} certificate ${
 										imageIndex + 1
 									} of ${images.length}`}
-									className="w-full max-w-2xl mx-auto rounded"
+									className="block w-full h-[280px] sm:h-[400px] md:h-[480px] object-contain mx-auto rounded"
 								/>
 								{images.length > 1 && (
 									<>

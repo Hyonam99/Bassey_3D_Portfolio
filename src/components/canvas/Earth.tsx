@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { OrbitControls, useGLTF } from "@react-three/drei";
 import { Canvas } from "@react-three/fiber";
+import { useReducedMotion } from "framer-motion";
 import CanvasLoader from "../Loader";
 
 const Earth = () => {
@@ -15,6 +16,7 @@ const Earth = () => {
 // debounce: { scroll: 50, resize: 0 }
 
 const EarthCanvas = () => {
+	const reduceMotion = useReducedMotion();
 	return (
 		<Canvas
 			shadows
@@ -24,7 +26,7 @@ const EarthCanvas = () => {
 		>
 			<Suspense fallback={<CanvasLoader />}>
 				<OrbitControls
-					autoRotate
+					autoRotate={!reduceMotion}
 					enableZoom={false}
 					maxPolarAngle={Math.PI / 2}
 					minPolarAngle={Math.PI / 2}

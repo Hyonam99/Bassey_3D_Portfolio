@@ -33,19 +33,24 @@ const App = () => {
 	}, [location]);
 
 	return (
-		<section className="relative z-0 bg-primary">
+		<div className="relative z-0 bg-primary">
+			<a href="#main" className="skip-link">
+				Skip to content
+			</a>
 			<Navbar />
-			<Hero />
-			<About />
-			<Experience />
-			<Tech />
-			<Projects />
-			<Certifications />
-			<div className="relative z-0">
-				<Contact />
-				<StarsCanvas />
-			</div>
-		</section>
+			<main id="main" tabIndex={-1}>
+				<Hero />
+				<About />
+				<Experience />
+				<Tech />
+				<Projects />
+				<Certifications />
+				<div className="relative z-0">
+					<Contact />
+					<StarsCanvas />
+				</div>
+			</main>
+		</div>
 	);
 };
 

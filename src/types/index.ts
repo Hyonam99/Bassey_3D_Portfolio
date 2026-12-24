@@ -5,11 +5,6 @@ export interface NavLink {
 	title: string;
 }
 
-export interface Service {
-	title: string;
-	icon: string;
-}
-
 export interface Technology {
 	name: string;
 	icon: string;
@@ -34,17 +29,26 @@ export interface Project {
 	description: string;
 	tags: ProjectTag[];
 	image?: string;
+	/** Describes the screenshot; defaults to "<name> screenshot". */
+	imageAlt?: string;
 	source_code_link?: string;
 	live_link?: string;
 	internal?: boolean;
 	company?: string;
+	/** One line on what the owner did, shown under the title. */
+	role?: string;
+	/** Shown on the tile when there is no screenshot, e.g. "iOS & Android". */
+	platform?: string;
+	/** Extra text links under the description, e.g. app store pages. */
+	links?: ProjectLink[];
+}
+
+export interface ProjectLink {
+	label: string;
+	href: string;
 }
 
 export interface ProjectCardProps extends Project {
-	index: number;
-}
-
-export interface ServiceCardProps extends Service {
 	index: number;
 }
 

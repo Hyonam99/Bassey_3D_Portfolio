@@ -1,4 +1,5 @@
-import { Suspense, useRef } from 'react';
+import { Suspense, useMemo, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Points, PointMaterial, Preload } from '@react-three/drei';
 import * as random from 'maath/random';
@@ -12,10 +13,11 @@ const Stars = () => {
   const ref = useRef<PointsType>(null);
 
   // buffer length must be divisible by 3 (x, y, z per star) or the last vertex is NaN
-  const sphere = random.inSphere(new Float32Array(21999), {radius: 8}) as Float32Array
+  const sphere = useMemo(() => random.inSphere(new Float32Array(21999), {radius: 8}) as Float32Array, [])
+  const reduceMotion = useReducedMotion()
 
   useFrame((_state, delta) => {
-    if (ref.current) {
+    if (ref.current && !reduceMotion) {
       ref.current.rotation.x += delta / 15;
       ref.current.rotation.y += delta / 10;
     }
