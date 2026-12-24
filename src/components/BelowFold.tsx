@@ -13,14 +13,17 @@ const BelowFold = () => (
 		<div className="theme-light bg-primary">
 			<Experience />
 		</div>
+		<div aria-hidden="true" className="band-seam band-seam--to-dark" />
 		<div className="theme-dark bg-primary">
 			<SelectedWork />
 		</div>
+		<div aria-hidden="true" className="band-seam band-seam--to-light" />
 		<div className="theme-light bg-primary">
 			<Tech />
 			<Projects />
 			<Certifications />
 		</div>
+		<div aria-hidden="true" className="band-seam band-seam--to-dark" />
 		<div className="relative z-0">
 			<Contact />
 			<StarsCanvas />

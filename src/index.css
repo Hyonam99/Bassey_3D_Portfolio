@@ -6,31 +6,31 @@
    paper with ink text. Values are RGB channels for Tailwind's colours. */
 :root,
 .theme-dark {
-  --c-primary: 5 8 22;
-  --c-secondary: 170 166 195;
-  --c-tertiary: 21 16 48;
+  --c-primary: 30 26 62;
+  --c-secondary: 176 172 202;
+  --c-tertiary: 42 37 82;
   --c-ink: 255 255 255;
   --c-soft: 223 217 255;
-  --c-line: 42 37 80;
-  --c-accent: 145 94 255;
+  --c-line: 62 56 108;
+  --c-accent: 166 124 255;
   --c-mint: 0 206 168;
-  --c-black-100: 16 13 37;
-  --c-shadow: 33 30 53;
-  --c-link-line: 74 67 128;
+  --c-black-100: 37 32 72;
+  --c-shadow: 12 10 28;
+  --c-link-line: 88 80 140;
   --c-link-hover: 201 181 255;
 }
 
 .theme-light {
-  --c-primary: 244 243 248;
-  --c-secondary: 85 82 104;
-  --c-tertiary: 255 255 255;
-  --c-ink: 20 17 38;
-  --c-soft: 52 47 80;
-  --c-line: 221 218 233;
+  --c-primary: 233 231 242;
+  --c-secondary: 78 74 100;
+  --c-tertiary: 246 245 251;
+  --c-ink: 26 22 48;
+  --c-soft: 58 53 88;
+  --c-line: 212 208 228;
   --c-accent: 100 56 224;
   --c-mint: 0 122 99;
-  --c-black-100: 235 233 244;
-  --c-shadow: 205 200 228;
+  --c-black-100: 224 221 236;
+  --c-shadow: 196 190 222;
   --c-link-line: 170 160 215;
   --c-link-hover: 100 56 224;
   color: rgb(var(--c-ink));
@@ -340,7 +340,7 @@
     radial-gradient(55% 65% at 88% 22%, rgba(145, 94, 255, 0.5), transparent 62%),
     radial-gradient(40% 50% at 62% 68%, rgba(112, 62, 230, 0.28), transparent 66%),
     radial-gradient(35% 45% at 10% 90%, rgba(145, 94, 255, 0.1), transparent 70%),
-    #050816;
+    rgb(var(--c-primary));
 }
 
 .hero-smoke::before {
@@ -359,7 +359,7 @@
   position: absolute;
   inset: auto 0 0 0;
   height: 30%;
-  background: linear-gradient(to bottom, transparent, #050816);
+  background: linear-gradient(to bottom, transparent, rgb(var(--c-primary)));
 }
 
 @keyframes hero-drift {
@@ -405,4 +405,42 @@
   background: linear-gradient(to top, #be185d, #a21caf);
   -webkit-background-clip: text;
   background-clip: text;
+}
+
+/* Soft seams between dark and light bands, so the page fades from one to
+   the other instead of cutting between them (smoothstep easing). */
+.band-seam {
+  height: 220px;
+}
+
+.band-seam--to-light {
+  background: linear-gradient(
+    to bottom,
+    rgb(30 26 62) 0%,
+    rgb(37 33 68) 11%,
+    rgb(56 52 85) 22%,
+    rgb(83 79 109) 33%,
+    rgb(115 111 137) 44%,
+    rgb(148 146 167) 56%,
+    rgb(180 178 195) 67%,
+    rgb(207 205 219) 78%,
+    rgb(226 224 236) 89%,
+    rgb(233 231 242) 100%
+  );
+}
+
+.band-seam--to-dark {
+  background: linear-gradient(
+    to bottom,
+    rgb(233 231 242) 0%,
+    rgb(226 224 236) 11%,
+    rgb(207 205 219) 22%,
+    rgb(180 178 195) 33%,
+    rgb(148 146 167) 44%,
+    rgb(115 111 137) 56%,
+    rgb(83 79 109) 67%,
+    rgb(56 52 85) 78%,
+    rgb(37 33 68) 89%,
+    rgb(30 26 62) 100%
+  );
 }
