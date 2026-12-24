@@ -32,8 +32,66 @@ npm run lint
 - **Social preview**: `public/og-image.png` (1200×630).
 - **Canonical host** is `www.hyonam-portfolio.com.ng`; the bare domain redirects to it.
 
+## Architecture decisions and trade-offs
+
+**Stay on Vite + React for now.** The site is a single page with no data fetching,
+so a static Vite build already gives it fast hosting on Vercel. A move to Next.js
+static generation is planned for when each case study gets its own page and
+metadata; until then it would add a framework without changing what visitors see.
+
+**Content is HTML first.** `index.html` carries a plain-HTML summary of the hero,
+work and experience inside `#root`. Crawlers, link previews and visitors without
+JavaScript get real content; React replaces it on load. The cost is keeping two
+copies of the copy in step (see Notes).
+
+**The first screen loads on its own.** `App.tsx` renders the navbar, hero and About
+straight away and lazy-loads everything else from `components/BelowFold.tsx`.
+Links such as `/#certifications` still work: the scroll retries until the section
+has loaded. Trade-off: on a slow connection, the lower sections can appear a
+moment after the hero.
+
+**three.js only when it's needed.** The Earth and starfield are the largest code on
+the site (about 235 KB gzipped), so they load in their own chunk when the Contact
+section comes within 400px of the screen. Visitors who never scroll that far never
+download them. Visitors who prefer reduced motion see a still scene.
+
+**Fonts are self-hosted.** Arima Madurai (400, 700, 900; Latin only) is served from
+`public/fonts` with `font-display: swap`, and the two weights used above the fold are
+preloaded. Loading it from Google Fonts blocked the first paint for about a second
+on mobile.
+
+**Images are sized for their slot.** Project screenshots are WebP at 720px wide with
+`loading="lazy"` and explicit width and height, so they don't shift the layout.
+Certificates sit in a fixed-height frame with `object-contain`, so portrait and
+landscape images take the same space.
+
+**Accessibility is built in, not bolted on.** Every icon link has a label, the menu and
+certificate rows work by keyboard, there is a skip link, and colours meet WCAG AA
+contrast (the main button is `#7f4ff0`, 4.9:1 with white text).
+
+**No numbers without a source.** Metrics appear on the site and CV only when the owner
+can explain how they were measured.
+
+### Measured
+
+Lighthouse 13.9 (mobile, simulated throttling), 24 Dec 2026:
+
+| Build | Performance | Accessibility | Best practices | SEO | First load |
+|---|---|---|---|---|---|
+| Live, before self-hosted fonts and split | 84 | 96 | 100 | 100 | 283 KB |
+| Local production build (`vite preview`), after | 95 | 100 | 100 | 100 | 301 KB |
+
+The second row was measured locally, without Vercel's network or compression, so live
+figures will differ. Re-run on the live site after each deploy:
+
+```sh
+npx lighthouse https://www.hyonam-portfolio.com.ng/ --view
+```
+
 ## Credits
 
 3D model: "[Stylized planet](https://sketchfab.com/3d-models/stylized-planet-789725db86f547fc9163b00f302c3e70)"
 by [cmzw](https://sketchfab.com/cmzw), licensed under
 [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/).
+
+Font: [Arima Madurai](https://fonts.google.com/specimen/Arima+Madurai), SIL Open Font License 1.1.
